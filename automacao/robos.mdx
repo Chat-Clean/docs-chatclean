@@ -6,6 +6,8 @@ icon: "robot"
 
 Um robô (agent bot) é um serviço seu, fora do ChatClean, que recebe os eventos das conversas por webhook e responde pela API. Ele faz o primeiro atendimento e passa a conversa para um agente humano quando for preciso.
 
+Para montar um chatbot sem programar, use os [Fluxos](/automacao/fluxos). Não use um robô e um fluxo no mesmo canal.
+
 Os robôs ficam em **Automação → Robôs**, no menu lateral. Só administradores acessam essa tela.
 
 ## Como funciona
@@ -33,6 +35,9 @@ Com um robô ativo no canal, as conversas novas começam com o status pendente (
   <Step title="URL do Webhook">
     Informe a **URL do Webhook**, começando com `http://` ou `https://`. É para ela que o ChatClean envia os eventos.
   </Step>
+  <Step title="Token de autenticação (opcional)">
+    Se o seu serviço exige autenticação, preencha **Token de autenticação**. O valor vai no header `Authorization` de cada chamada, então inclua o prefixo, por exemplo `Bearer seu-token`.
+  </Step>
   <Step title="Salvar">
     Clique em **Criar um Robô**. Em seguida, copie o **Token de acesso** e o **Segredo do Webhook** e guarde em lugar seguro.
   </Step>
@@ -44,6 +49,14 @@ Com um robô ativo no canal, as conversas novas começam com o status pendente (
 - **Segredo do Webhook**: serve para o seu serviço conferir a assinatura de cada evento e ter certeza de que ele veio do ChatClean. Veja como validar em [Webhooks](/api-reference/guides/webhooks).
 
 Os dois continuam disponíveis depois em **Alterar**, na lista de robôs. Lá você também pode gerar um novo token ou um novo segredo. Ao gerar de novo, o valor anterior para de valer, então atualize o seu serviço.
+
+Depois de salvo, o **Token de autenticação** fica oculto. Em **Alterar**, digite um novo valor para trocar ou use **Remover o token salvo**.
+
+## Logs de entrega
+
+Na lista de robôs, o botão **Logs** mostra as últimas entregas do webhook: **Data**, **Evento** e **Resultado** (**Entregue** ou **Falhou**, com o código HTTP quando houver). A tela mostra até 100 entregas, e os registros são guardados por 7 dias.
+
+Se o seu serviço responder com `429` ou `500`, o ChatClean tenta de novo, até 3 tentativas no total.
 
 ## Conectar o robô a um canal
 

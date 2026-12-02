@@ -58,6 +58,7 @@
             "group": "Automação",
             "pages": [
               "automacao/regras",
+              "automacao/fluxos",
               "automacao/robos",
               "automacao/macros",
               "automacao/respostas-prontas"

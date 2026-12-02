@@ -1,0 +1,117 @@
+---
+title: "Fluxos"
+description: "Monte um chatbot num editor visual: menus, perguntas, condições, integrações, IA e transferência para a equipe."
+icon: "diagram-project"
+---
+
+Um fluxo é um chatbot que você monta ligando blocos. Ele atende o cliente sozinho e passa a conversa para a equipe quando precisar.
+
+Os fluxos ficam em **Automação → Fluxos**, no menu lateral. Só administradores acessam essa tela.
+
+## Como funciona
+
+- O fluxo atende as conversas **novas** dos canais que você escolher. Elas começam com o status pendente (filtro **Pendentes** na lista de conversas).
+- Cada mensagem do cliente avança o fluxo, bloco a bloco, enquanto a conversa estiver pendente.
+- Quando o fluxo transfere a conversa, ela é aberta para a equipe e o fluxo para de responder.
+- Cada canal pode ter só um fluxo. Um fluxo pode atender vários canais.
+
+<Warning>
+  Termine todos os caminhos com um bloco **Ação** que transfere ou encerra a conversa. Se o fluxo acabar sem isso, a conversa continua pendente e a próxima mensagem do cliente recomeça o fluxo do início.
+</Warning>
+
+<Warning>
+  Use um só atendimento automático por canal. Não ligue um fluxo ativo a um canal que já tem um [robô](/automacao/robos): os dois responderiam ao cliente.
+</Warning>
+
+## Criar um fluxo
+
+<Steps>
+  <Step title="Novo fluxo">
+    Em **Automação → Fluxos**, clique em **Novo fluxo**. O editor abre com o bloco **Mensagem do contato**, que é o início.
+  </Step>
+  <Step title="Nome e canais">
+    Em **Configurações do fluxo**, preencha o nome, a descrição (opcional) e os **Canais**.
+  </Step>
+  <Step title="Blocos">
+    Clique em **Adicionar bloco**, configure o bloco no painel lateral e ligue a saída de um bloco à entrada do próximo. Cada saída aceita uma ligação.
+  </Step>
+  <Step title="Salvar e ativar">
+    Ligue a chave **Ativo** e clique em **Salvar**. O editor mostra **Tudo salvo** ou **Alterações não salvas**.
+  </Step>
+</Steps>
+
+Uma saída sem ligação usa a saída padrão do bloco, quando ela existe e está ligada.
+
+## Blocos
+
+### Mensageria
+
+| Bloco | O que faz |
+| --- | --- |
+| **Conteúdo** | Envia uma ou mais mensagens: texto, imagem, áudio, vídeo ou documento. |
+| **Pergunta** | Faz uma pergunta e guarda a resposta numa variável. Pode validar e-mail, telefone, número ou CPF. |
+| **Opções** | Mostra um menu. Cada opção tem a própria saída. |
+| **Pausa** | Espera até 10 segundos antes de seguir. |
+| **Template WABA** | Envia um template aprovado pela Meta. Só funciona no WhatsApp. |
+
+No bloco **Conteúdo**, use **Enviar arquivo** para subir um arquivo de até 16 MB ou cole um endereço público. Salve o fluxo uma vez antes de enviar arquivos.
+
+No bloco **Opções**, o WhatsApp mostra até 3 opções como botões e mais que isso como lista (máximo de 10). O chat do site também mostra opções clicáveis. Nos outros canais, o cliente recebe um menu numerado e pode responder com o número ou com o texto da opção.
+
+### Lógica
+
+| Bloco | O que faz |
+| --- | --- |
+| **Condição** | Segue por caminhos diferentes conforme o valor de uma variável. |
+| **Horário comercial** | Sai por **Aberto**, **Fechado** ou **Feriado**. Usa os [feriados](/configuracoes/feriados) da conta. |
+| **Espera** | Espera minutos, horas ou dias (até 30 dias), ou até uma data. Mensagens do cliente nesse intervalo são ignoradas pelo fluxo. |
+| **Variável** | Define variáveis do fluxo. |
+| **API** | Chama uma URL externa e guarda a resposta em variáveis. |
+| **Script JS** | Roda um código JavaScript isolado, sem acesso à internet e com limite de tempo. |
+| **Enviar webhook** | Envia os dados do contato, da conversa e do fluxo para outro sistema. |
+
+Nos blocos **API** e **Enviar webhook**, a URL precisa ser pública. Você pode configurar autenticação, headers, tempo limite e novas tentativas em caso de erro de rede ou do servidor.
+
+### Inteligência
+
+O bloco **Agente IA** conversa em texto livre com o cliente. Você escreve a **Persona** e as **Instruções**, e pode:
+
+- coletar dados do cliente e salvá-los no contato;
+- criar saídas extras, para o agente escolher o caminho;
+- permitir a transferência para um time ou atendente;
+- listar assuntos proibidos;
+- limitar o número de rodadas;
+- dar ao agente ferramentas HTTP para consultar outros sistemas.
+
+O agente usa o teto mensal de IA da conta, o mesmo da [IA do pipeline](/vendas/ia-do-pipeline). Sem teto configurado, ou com o teto atingido, o bloco sai por **Erro**.
+
+### Ações
+
+| Bloco | O que faz |
+| --- | --- |
+| **Ação** | Transfere para um time ou atendente, adiciona ou remove etiquetas, ou encerra a conversa. |
+| **Criar oportunidade** | Cria uma oportunidade no [funil](/vendas/funil) para o contato. O **Responsável** é obrigatório. |
+| **Mover etapa** | Move a oportunidade aberta mais recente do contato para outra etapa. |
+
+## Quando o cliente não responde
+
+Nos blocos **Pergunta**, **Opções** e **Agente IA**, ligue **Sair por "Sem resposta" se o cliente não responder** e informe quanto tempo esperar. O bloco ganha a saída **Sem resposta**.
+
+## Variáveis
+
+Escreva `{{nome_da_variavel}}` num texto para inserir o valor de uma variável. Também estão disponíveis `{{contact.name}}`, `{{contact.phone}}`, `{{contact.email}}` e `{{conversation.id}}`.
+
+Para ler uma parte de uma resposta de API, use o caminho, como `{{pedido.itens.0.nome}}`.
+
+## Exportar e importar
+
+- **Exportar**, no editor, baixa o fluxo num arquivo JSON.
+- **Importar**, na lista, cria um fluxo a partir desse arquivo.
+
+<Warning>
+  O arquivo exportado leva os tokens e as senhas escritos nos blocos. Não compartilhe sem revisar. Arquivos enviados no bloco **Conteúdo** não vão junto: envie-os de novo no fluxo importado.
+</Warning>
+
+## Gerenciar os fluxos
+
+A lista mostra o **Nome**, o **Status**, a **Versão** e a data de atualização. Você pode buscar por nome ou descrição, filtrar por **Ativo** ou **Inativo**, editar e excluir. Ao excluir um fluxo, as conversas em andamento nele param.
