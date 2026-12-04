@@ -1,0 +1,66 @@
+---
+title: "Motivos de fechamento"
+description: "Cadastre os motivos que a equipe escolhe ao fechar um atendimento e registre o valor das vendas."
+icon: "clipboard-check"
+---
+
+Todo atendimento fechado por uma pessoa precisa de um motivo. Os motivos ficam em **Configurações → Motivos de fechamento**. Só administradores acessam essa tela.
+
+<Warning>
+  Sem nenhum motivo ativo, ninguém consegue fechar atendimentos. Cadastre pelo menos um antes de a equipe começar a atender.
+</Warning>
+
+## Criar um motivo
+
+<Steps>
+  <Step title="Adicionar">
+    Clique em **Novo motivo**.
+  </Step>
+  <Step title="Preencher">
+    | Campo | O que faz |
+    | --- | --- |
+    | **Nome** | O texto que a equipe vê ao fechar. Não pode repetir. |
+    | **Mensagem de fechamento (opcional)** | Enviada ao cliente quando o atendimento é fechado com este motivo. |
+    | **Perguntar o valor da venda** | Pede o valor ao fechar. Veja [Vendas](#vendas). |
+    | **Departamentos** | Os times que podem usar o motivo. Sem escolher nenhum, vale para todos. |
+    | **Ativo** | Só motivos ativos aparecem no fechamento. |
+  </Step>
+  <Step title="Salvar">
+    Clique em **Salvar**.
+  </Step>
+</Steps>
+
+A lista mostra **Nome**, **Departamentos**, **Valor da venda** e **Ativo**, com as ações de editar e excluir. Um motivo já usado não pode ser excluído, só desativado.
+
+Administradores podem usar todos os motivos. Agentes veem os motivos sem departamento e os dos [times](/configuracoes/times) deles.
+
+## Quando o motivo é pedido
+
+O motivo é pedido quando uma pessoa fecha o atendimento: no topo da conversa, pelo atalho <kbd>Alt</kbd> <kbd>E</kbd>, no menu da conversa na lista e em várias conversas de uma vez, caso em que um motivo vale para todas. Veja [Fechar o atendimento](/atendimento/responder#fechar-o-atendimento).
+
+Fechamentos automáticos, feitos por robôs, fluxos e automações, não pedem motivo.
+
+<Note>
+  Feche atendimentos pelo painel no navegador. Aplicativos e integrações que fecham conversas com o token de um usuário, sem informar o motivo, recebem um erro.
+</Note>
+
+## Vendas
+
+Quando o motivo pede o valor da venda, o ChatClean leva a venda para o [funil de vendas](/vendas/funil):
+
+1. Se houver um negócio aberto ligado à conversa, ou se o contato tiver um único negócio aberto, esse negócio vira ganho, com o valor informado.
+2. Sem nenhum dos dois, o ChatClean cria um negócio ganho no pipeline padrão, com quem fechou como responsável.
+3. Numa conta sem pipeline padrão, o valor fica registrado só no fechamento.
+
+## Pela API
+
+Ao fechar uma conversa pela [API](/api-reference/introduction) com o token de um usuário, envie `closing_reason_id` e, se o motivo pedir, `sale_value`:
+
+```bash
+curl -X POST https://chat.chatclean.com.br/api/v1/accounts/ID_DA_CONTA/conversations/ID_DA_CONVERSA/toggle_status \
+  -H "Authorization: Bearer SEU_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"status": "resolved", "closing_reason_id": 1, "sale_value": "1500.00"}'
+```
+
+Para descobrir os identificadores, consulte `GET /api/v1/accounts/ID_DA_CONTA/closing_reasons?active=true`. O token de robô não precisa de motivo.

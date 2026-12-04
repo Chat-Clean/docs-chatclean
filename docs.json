@@ -22,6 +22,7 @@
             "pages": [
               "index",
               "getting-started/quickstart",
+              "getting-started/navegacao",
               "getting-started/conceitos"
             ]
           },
@@ -93,6 +94,7 @@
               "configuracoes/agentes",
               "configuracoes/times",
               "configuracoes/etiquetas",
+              "configuracoes/motivos-de-fechamento",
               "configuracoes/feriados",
               "configuracoes/atributos-personalizados",
               "configuracoes/modelos-whatsapp",

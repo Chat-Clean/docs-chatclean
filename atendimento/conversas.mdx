@@ -1,21 +1,21 @@
 ---
 title: "Conversas"
-description: "A lista de conversas: abas, visões, busca, filtros, pastas, ordenação e ações em várias conversas de uma vez."
+description: "A lista de conversas: abas, cartões, busca, filtros, pastas, ações em várias conversas e a criação de um atendimento."
 icon: "comments"
 ---
 
-**Conversas** é onde a equipe atende. Abra pelo menu lateral, em **Atendimentos → Conversas**. A lista fica à esquerda e a conversa aberta, à direita.
+**Conversas** é onde a equipe atende. Abra pelo botão **Atendimentos**, na [barra superior](/getting-started/navegacao), ou pelo menu lateral, em **Atendimentos → Conversas**. A lista fica à esquerda e a conversa aberta, à direita.
 
 Os agentes veem as conversas dos canais em que são membros. Os administradores veem as de todos os canais. Veja [Conceitos](/getting-started/conceitos#agente).
 
 ## O topo da lista
 
-O topo mostra o título **Conversas** e, logo abaixo, um resumo como "3 com você · 5 na fila · 2 com a IA". O número da fila fica em destaque quando há conversas esperando.
+No topo ficam o campo de busca e, dentro dele, os botões de filtro, ordenação e seleção. Ao lado:
 
-Ao lado do título ficam dois botões:
+- **Contatos**: abre a tela de [Contatos](/atendimento/contatos).
+- **Nova conversa** (o balão com **+**): começa um atendimento. Veja [Nova conversa](#nova-conversa).
 
-- **...** (Mais visões): abre as visões extras e a troca de layout, descritas abaixo.
-- **+** (**Nova conversa**): começa uma conversa com um contato. Veja [Nova conversa](#nova-conversa).
+Quando a lista mostra só um canal, time ou etiqueta, o nome aparece acima da busca.
 
 ## Abas
 
@@ -26,32 +26,44 @@ As abas dividem a lista pelo status e por quem cuida da conversa. Cada aba mostr
 | **Meus** | Conversas abertas atribuídas a você. |
 | **Pendentes** | Conversas abertas sem atendente (a fila). O número fica em destaque quando há alguém esperando. |
 | **Com a IA** | Conversas sendo atendidas pelo robô ou pela IA. |
-| **Adiadas** | As suas conversas adiadas. |
-| **Resolvidos** | As suas conversas resolvidas. |
+| **Resolvidos** | As suas conversas fechadas. |
+| **Mais** | Abre as outras visões, descritas abaixo. |
 
-**Adiadas** e **Resolvidos** mostram só as conversas atribuídas a você, mesmo para administradores.
+**Resolvidos** e **Adiadas** mostram só as conversas atribuídas a você, mesmo para administradores.
 
 A lista carrega mais conversas conforme você rola, até avisar que todas as conversas foram carregadas.
 
-## Visões do menu ...
+## Mais
 
-O botão **...** abre:
+O menu **Mais** abre:
 
 | Item | O que faz |
 | --- | --- |
-| **Todos** | Mostra todas as conversas abertas, de qualquer agente ou sem agente. Nesta visão, cada conversa mostra quem é o agente atribuído. |
-| **Menções** | Conversas em que alguém mencionou você numa nota privada. |
+| **Adiadas** | As suas conversas adiadas. |
+| **Todos** | Mostra todas as conversas abertas, de qualquer agente ou sem agente. |
+| **Menções** | Conversas em que alguém mencionou você numa nota interna. |
 | **Participantes** | Conversas em que você é participante. |
 | **Não atendidas** | Conversas que ainda não tiveram a primeira resposta ou em que o contato está esperando resposta. |
 | **Alternar layout da lista** | Alterna entre a lista estreita, ao lado da conversa, e a lista expandida, que ocupa a largura da tela. |
 
-Quando uma dessas visões está ativa, o botão **...** fica destacado. Para voltar às abas, clique numa aba.
+Quando uma dessas visões está ativa, a aba **Mais** fica destacada. Para voltar, clique em outra aba.
+
+## O cartão da conversa
+
+Cada conversa da lista mostra:
+
+- a foto do contato, com o ícone do canal;
+- o nome, a primeira etiqueta (as outras entram no **+1**, **+2** e assim por diante) e a hora da última resposta, ou há quanto tempo foi, depois de 24 horas;
+- um trecho da última mensagem, as mensagens não lidas e o número da conversa (**#1234**);
+- o canal, na cor da rede (por exemplo, verde para o WhatsApp e rosa para o Instagram);
+- o atendente, em azul, e o time, em vermelho;
+- a prioridade, quando há uma.
 
 ## Buscar
 
-O campo de busca (**Nome ou telefone**) filtra a lista pelo nome ou pelo telefone do contato.
+O campo **Nome ou telefone** filtra a lista pelo nome ou pelo telefone do contato.
 
-Para procurar dentro do texto das mensagens, use **Pesquisar...** no topo do menu lateral. A busca geral mostra os resultados separados em **Contatos**, **Conversas** e **Mensagens**.
+Para procurar dentro do texto das mensagens de uma conversa, use a lupa no topo dela. Veja [Buscar na conversa](/atendimento/responder#buscar-na-conversa). Para procurar em todas as conversas, use **Pesquisar...** no topo do menu lateral.
 
 ## Filtrar
 
@@ -100,7 +112,7 @@ A ordem escolhida fica salva para as próximas vezes.
 
 Para agir em várias conversas de uma vez:
 
-1. Clique no botão de seleção (**Selecionar várias conversas**), à direita do campo de busca. Também dá para passar o mouse sobre a foto de um contato e marcar a caixa que aparece.
+1. Clique no botão de seleção (**Selecionar várias conversas**), dentro do campo de busca. Também dá para passar o mouse sobre a foto de um contato e marcar a caixa que aparece.
 2. Marque as conversas. Uma barra aparece no rodapé da lista com "N conversas selecionadas".
 3. Escolha uma ação na barra.
 
@@ -108,7 +120,7 @@ Para agir em várias conversas de uma vez:
 | --- | --- |
 | **Atribuir rótulo** | Coloca as etiquetas escolhidas em todas as conversas selecionadas. |
 | **Remover etiquetas** | Tira as etiquetas escolhidas das conversas selecionadas. |
-| **Alterar status** | **Resolver**, **Reabrir** ou **Adiar** as conversas. As opções mudam conforme o status das selecionadas. |
+| **Alterar status** | **Resolver**, **Reabrir** ou **Adiar** as conversas. As opções mudam conforme o status das selecionadas. **Resolver** pede um [motivo de fechamento](/configuracoes/motivos-de-fechamento), que vale para todas. |
 | **Atribuir Agente** | Atribui as conversas a um agente, ou remove o agente com **Nenhuma**. O ChatClean pede confirmação. |
 | **Atribuir time** | Atribui as conversas a um time, ou remove o time com **Nenhum**. O ChatClean pede confirmação. |
 | **Executar macro** | Roda uma macro em todas as conversas. Veja [Macros](/automacao/macros). |
@@ -122,7 +134,7 @@ Clique com o botão direito numa conversa da lista para abrir o menu dela:
 | Item | O que faz |
 | --- | --- |
 | **Marcar como não lida** / **Marcar como lida** | Muda a marcação de leitura. |
-| **Marcar como resolvida**, **Reabrir conversa**, **Deixar pendente** | Mudam o status. Só aparecem as opções que valem para o status atual. |
+| **Marcar como resolvida**, **Reabrir conversa**, **Deixar pendente** | Mudam o status. Só aparecem as opções que valem para o status atual. **Marcar como resolvida** pede um [motivo de fechamento](/configuracoes/motivos-de-fechamento). |
 | **Adiar** | Adia a conversa até a data escolhida. |
 | **Prioridade** | Define **Nenhuma**, **Urgente**, **Alta**, **Média** ou **Baixa**. |
 | **Atribuir etiqueta** | Coloca ou tira etiquetas. Clicar numa etiqueta que a conversa já tem tira a etiqueta. |
@@ -142,16 +154,26 @@ Abaixo de **Conversas**, o grupo **Atendimentos** do menu lateral tem três list
 
 Cada lista pode ser recolhida. Use **Ordenar** ao lado do nome da lista para ordenar os itens por data de criação ou em ordem alfabética.
 
-Os grupos do menu lateral podem ser recolhidos e o ChatClean lembra os que você recolheu. **Recolher menu**, acima do seu perfil, deixa o menu só com os ícones; **Expandir menu** volta ao normal.
+Veja o restante do menu em [Menu e barra superior](/getting-started/navegacao#menu-lateral).
 
 ## Nova conversa
 
-O botão **+** (**Nova conversa**) abre um formulário para começar uma conversa:
+O botão **Nova conversa** abre a janela **Criar atendimento**.
 
-1. Em **Para:**, digite pelo menos 2 letras para buscar o contato por nome, e-mail ou telefone.
-2. Em **Via:**, escolha o canal.
-3. Escreva a mensagem. No WhatsApp, escolha um modelo aprovado. Veja [Modelos do WhatsApp](/configuracoes/modelos-whatsapp).
-4. Clique em **Enviar**. **Descartar** cancela.
+<Steps>
+  <Step title="Contato">
+    Escolha o país, digite o DDD e o número e clique em **Usar número**: o ChatClean usa o contato que já tem esse número ou cria um. Ou procure um contato por nome, e-mail ou telefone.
+  </Step>
+  <Step title="Canal e departamento">
+    Escolha o **Canal**. Se o contato só puder ser atendido por um canal, ele já vem escolhido. O **Departamento** é opcional; se você não faz parte do departamento escolhido, a conversa vai para a fila dele.
+  </Step>
+  <Step title="Mensagem inicial">
+    Escreva a mensagem. No e-mail, preencha também o assunto. Anexos podem ser enviados no e-mail e no chat do site. No WhatsApp oficial, a conversa começa com um modelo aprovado, escolhido pelo botão no rodapé da janela. Veja [Modelos do WhatsApp](/configuracoes/modelos-whatsapp).
+  </Step>
+  <Step title="Iniciar">
+    Clique em **Iniciar**. **Cancelar** fecha a janela.
+  </Step>
+</Steps>
 
 Você também pode começar uma conversa pela página do contato, com **Enviar mensagem**. Veja [Contatos](/atendimento/contatos).
 
