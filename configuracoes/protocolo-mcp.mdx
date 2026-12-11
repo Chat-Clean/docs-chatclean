@@ -1,0 +1,144 @@
+---
+title: "Protocolo MCP"
+description: "Conecte assistentes de IA aos dados da conta, em modo somente leitura."
+icon: "plug"
+---
+
+O Protocolo MCP liga assistentes de IA aos dados da sua conta. Claude, ChatGPT, Gemini, Cursor, VS Code e Codex funcionam, assim como qualquer outro cliente MCP. Com ele, você pergunta ao assistente sobre atendimentos, mensagens, pesquisas de satisfação, desempenho da equipe e o funil de vendas.
+
+O acesso é somente leitura. O assistente não envia mensagens e não altera atendimentos, contatos ou negócios.
+
+A tela fica em **Configurações → Protocolo MCP**. Só administradores acessam essa tela.
+
+## Endereço do servidor
+
+O endereço aparece em **Endereço do servidor**, com o botão **Copiar**:
+
+```text
+https://chat.chatclean.com.br/mcp
+```
+
+Use esse endereço ao adicionar o conector no assistente.
+
+## Gerar um token
+
+O assistente precisa de um token MCP para acessar a conta.
+
+<Steps>
+  <Step title="Abrir">
+    Clique em **Gerar token**.
+  </Step>
+  <Step title="Preencher">
+    | Campo | O que faz |
+    | --- | --- |
+    | **Nome** | Identifica onde o token é usado, por exemplo "Claude da diretoria". |
+    | **Expiração** | **30 dias**, **90 dias**, **180 dias**, **365 dias** ou **Sem expiração**. |
+  </Step>
+  <Step title="Copiar">
+    Clique em **Gerar** e copie o token. Ele só aparece uma vez. Se perder o token, gere outro.
+  </Step>
+</Steps>
+
+<Warning>
+  O token pertence à empresa, não a quem o gerou. Ele continua funcionando mesmo se esse usuário for removido da conta. Revogue o token quando não precisar mais dele.
+</Warning>
+
+## Conectar o assistente
+
+Em **Conecte seu assistente**, escolha o assistente e siga a instrução. Nos comandos e arquivos de configuração, troque `YOUR_TOKEN` pelo token gerado.
+
+<Tabs>
+  <Tab title="Claude">
+    No Claude (web ou desktop), abra **Configurações → Conectores → Adicionar conector personalizado** e cole o endereço do servidor. Quando abrir a página de autorização do ChatClean, cole um token MCP e clique em **Autorizar**.
+  </Tab>
+  <Tab title="ChatGPT">
+    No ChatGPT, abra **Configurações → Apps e Conectores** e ative o modo desenvolvedor em **Avançado**. Crie um conector com o endereço do servidor e autenticação OAuth. Quando abrir a página de autorização do ChatClean, cole um token MCP e clique em **Autorizar**.
+  </Tab>
+  <Tab title="Claude Code">
+    Rode no terminal:
+
+    ```bash
+    claude mcp add --transport http chatclean https://chat.chatclean.com.br/mcp --header "Authorization: Bearer YOUR_TOKEN"
+    ```
+  </Tab>
+  <Tab title="Cursor">
+    Adicione em `~/.cursor/mcp.json` (ou em `.cursor/mcp.json`, no projeto):
+
+    ```json
+    {
+      "mcpServers": {
+        "chatclean": {
+          "url": "https://chat.chatclean.com.br/mcp",
+          "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    Adicione em `.vscode/mcp.json`, no projeto:
+
+    ```json
+    {
+      "servers": {
+        "chatclean": {
+          "type": "http",
+          "url": "https://chat.chatclean.com.br/mcp",
+          "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Gemini CLI">
+    Rode no terminal:
+
+    ```bash
+    gemini mcp add --transport http chatclean https://chat.chatclean.com.br/mcp --header "Authorization: Bearer YOUR_TOKEN"
+    ```
+  </Tab>
+  <Tab title="Codex">
+    Rode no terminal. A variável precisa estar definida no terminal que abre o Codex.
+
+    ```bash
+    export CHATCLEAN_MCP_TOKEN=YOUR_TOKEN
+    codex mcp add chatclean --url https://chat.chatclean.com.br/mcp --bearer-token-env-var CHATCLEAN_MCP_TOKEN
+    ```
+  </Tab>
+  <Tab title="Outros">
+    Em outros clientes MCP, use HTTP streamable com o endereço do servidor. Envie o token no cabeçalho `Authorization: Bearer YOUR_TOKEN`.
+  </Tab>
+</Tabs>
+
+## O que o assistente consegue ver
+
+O assistente tem 12 ferramentas, todas de leitura:
+
+| Ferramenta | O que traz |
+| --- | --- |
+| `get_account_overview` | Os dados de referência da conta, com os identificadores: agentes, times, canais, pipelines e etapas, motivos de fechamento, motivos de ganho e perda, etiquetas e a escala da pesquisa de satisfação. |
+| `get_service_metrics` | Volume de atendimentos, tempo médio de atendimento e tempo de espera, com agrupamento por agente, time, canal, motivo ou período. |
+| `get_agent_performance` | O desempenho de cada agente: atendimentos recebidos e resolvidos, tempos, mensagens enviadas, satisfação e negócios. |
+| `get_satisfaction_metrics` | Notas das pesquisas de satisfação (CSAT). |
+| `list_survey_responses` | Respostas das pesquisas, com os comentários. |
+| `search_tickets` | Busca de atendimentos por período, status, agente, motivo de fechamento, etiqueta, contato ou nota da pesquisa. |
+| `get_ticket_conversation` | As mensagens de um atendimento. |
+| `search_messages` | Busca de um texto nas mensagens, com pelo menos 3 caracteres. |
+| `sample_agent_messages` | Mensagens recentes de um agente, cada uma com a mensagem do cliente que veio antes. |
+| `get_pipeline_overview` | Os números do [relatório de vendas](/relatorios/vendas): ganhos, perdas, conversão e valores por etapa e por responsável. |
+| `list_opportunities` | Negócios com valor, etapa, responsável e motivo de ganho ou perda. Pode trazer também as últimas mensagens com o contato. |
+| `get_opportunity_details` | Os detalhes de um negócio. |
+
+Sem uma data informada, o período padrão é o dos últimos 30 dias. As datas seguem o fuso horário da conta.
+
+<Note>
+  As mensagens podem ter dados pessoais dos seus clientes. Conecte só assistentes em que você confia e gere um token para cada uso.
+</Note>
+
+## Tokens
+
+A tabela em **Tokens** mostra, para cada token: **Status**, **Gerado por**, **Gerado em**, **Último uso** e **Expira em**. O status pode ser **Ativo**, **Expirado** ou **Revogado**. Ative **Mostrar revogados** para ver também os tokens revogados.
+
+Para cortar o acesso, clique em **Revogar token** e confirme em **Revogar**. Os assistentes que usam aquele token perdem o acesso na hora, inclusive os conectados pela página de autorização. A revogação não pode ser desfeita.
+
+Cada token aceita até 120 chamadas por minuto. Toda chamada do assistente fica registrada.

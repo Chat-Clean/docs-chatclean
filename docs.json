@@ -99,6 +99,7 @@
               "configuracoes/atributos-personalizados",
               "configuracoes/modelos-whatsapp",
               "configuracoes/integracoes",
+              "configuracoes/protocolo-mcp",
               "configuracoes/perfil"
             ]
           },
