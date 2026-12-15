@@ -1,10 +1,10 @@
 ---
 title: "IA do pipeline"
-description: "Deixe a IA sugerir o próximo passo, preencher campos ao mover e explicar a temperatura de cada negócio, com teto de gasto mensal."
+description: "Deixe a IA sugerir o próximo passo, preencher campos ao mover e explicar a temperatura de cada negócio, dentro do limite mensal de IA da conta."
 icon: "wand-magic-sparkles"
 ---
 
-A IA do pipeline lê o negócio e a conversa com o contato e ajuda o time de vendas em três pontos. Ela usa a chave de IA da ChatClean: você escolhe o que ela faz e quanto pode gastar por mês.
+A IA do pipeline lê o negócio e a conversa com o contato e ajuda o time de vendas em três pontos. Ela usa a chave de IA da ChatClean: você escolhe o que ela faz, e a equipe ChatClean define quanto a conta pode gastar com IA por mês.
 
 <Info>
   Só administradores configuram a IA do pipeline. A configuração vale para a conta inteira, mesmo sendo aberta pelo menu de um pipeline.
@@ -15,9 +15,6 @@ A IA do pipeline lê o negócio e a conversa com o contato e ajuda o time de ven
 <Steps>
   <Step title="Abra a configuração">
     No [Funil de vendas](/vendas/funil), abra o menu do pipeline e escolha **IA do pipeline**.
-  </Step>
-  <Step title="Defina o teto">
-    Em **Teto de gasto por mês (R$)**, informe um valor maior que zero. Sem teto, nenhuma das três opções liga.
   </Step>
   <Step title="Escolha o que a IA faz">
     Ligue as opções que quiser (veja abaixo).
@@ -33,9 +30,11 @@ A IA do pipeline lê o negócio e a conversa com o contato e ajuda o time de ven
 | **Preencher campos ao mover** | Quando a oportunidade muda de etapa, preenche os campos exigidos a partir da conversa. |
 | **Explicar o selo de temperatura** | Mostra o quanto a oportunidade está quente e por quê. |
 
-## Teto de gasto
+## Limite mensal de IA
 
-A janela mostra o **Gasto neste mês**. O bloco **Agente IA** dos [fluxos](/automacao/fluxos) usa o mesmo teto. Quando o gasto chega ao teto, a IA para até o mês que vem: "O teto foi atingido: a IA para até o mês que vem." Para continuar no mesmo mês, aumente o teto.
+O limite mensal de IA da conta, em R$, é definido pela equipe ChatClean e vale para todos os recursos de IA: esta IA do pipeline, o assistente no canal (Captain), o bloco **Agente IA** dos [fluxos](/automacao/fluxos) e a [transcrição de áudio](/configuracoes/conta#transcrever-mensagens-de-áudio). A janela mostra o limite e o **Gasto neste mês**.
+
+Sem limite definido, a IA fica desligada. Quando o gasto do mês chega ao limite, a IA para até o mês que vem: "O teto foi atingido: a IA para até o mês que vem." Para continuar no mesmo mês, peça à equipe ChatClean para aumentar o limite.
 
 ## Próximo passo e temperatura
 
