@@ -1,6 +1,6 @@
 ---
 title: "Conta"
-description: "Altere o nome e o idioma da conta e encontre o ID da conta para integrações pela API."
+description: "Altere o nome e o idioma da conta, ligue a transcrição de áudios e encontre o ID da conta para integrações pela API."
 icon: "building"
 ---
 
@@ -14,6 +14,12 @@ A tela **Configurações → Conta** reúne os dados gerais da conta. Só admini
 | **Idioma do site** | O idioma padrão da conta. Cada pessoa pode escolher outro idioma no próprio [perfil](/configuracoes/perfil). |
 
 Depois de alterar, clique em **Atualizar configurações**.
+
+## Transcrever Mensagens de Áudio
+
+Com a chave **Transcrever Mensagens de Áudio** ligada, os áudios recebidos e enviados nas conversas viram texto. O texto aparece embaixo do áudio, alguns segundos depois de ele chegar. Os assistentes de IA da conta e o bloco **Agente IA** dos [fluxos](/automacao/fluxos) passam a entender o que o cliente falou.
+
+A chave só aparece quando a equipe ChatClean libera a IA para a sua conta. A transcrição usa o mesmo teto mensal de IA da [IA do pipeline](/vendas/ia-do-pipeline): sem teto configurado, ou com o teto atingido, os áudios não são transcritos. O gasto é cobrado por minuto de áudio.
 
 ## ID da Conta
 
