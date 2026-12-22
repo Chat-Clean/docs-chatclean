@@ -1,0 +1,101 @@
+---
+title: "Central de Ajuda"
+description: "Crie um site público de artigos para o cliente achar respostas sozinho: portal, artigos, categorias, idiomas e aparência."
+icon: "books"
+---
+
+A **Central de Ajuda** é um site público com os artigos da sua empresa, como dúvidas frequentes e tutoriais. O cliente abre pelo link e lê sem precisar de login. Cada site desses se chama **portal**, e a conta pode ter mais de um.
+
+Ela fica no grupo **Central de Ajuda** do menu lateral, com **Artigos**, **Categorias**, **Localidades** e **Configurações**. Só administradores veem esse grupo.
+
+<Note>
+  A Central de Ajuda não ensina o assistente de IA. As respostas dele vêm das FAQs. Veja [Assistente de IA](/ia/assistente).
+</Note>
+
+## Criar o portal
+
+<Steps>
+  <Step title="Abra o formulário">
+    Clique em **Artigos**, no grupo **Central de Ajuda**, e depois em **Criar portal**. Se a conta já tem um portal, clique na setinha ao lado do nome dele, no topo da tela, e em **Novo portal**.
+  </Step>
+  <Step title="Preencha os dados">
+    Em **Nome**, escreva como o portal se chama. O **Slug** é o final do endereço, por exemplo `ajuda-minha-empresa`, e não pode repetir o de outro portal. Dá para mudar os dois depois.
+  </Step>
+  <Step title="Crie">
+    Clique em **Criar**.
+  </Step>
+  <Step title="Coloque o português como padrão">
+    Todo portal novo começa em inglês. Antes de escrever, abra **Localidades**, clique em **Nova localização**, escolha **Portuguese (Brazil)** com o status **Publicado** e confirme. Depois, no menu do idioma, clique em **Tornar padrão**.
+  </Step>
+</Steps>
+
+O endereço público fica assim: `https://chat.chatclean.com.br/hc/SEU-SLUG`. Para abrir, clique na setinha ao lado do nome do portal e no ícone de seta ao lado de **Portais**. Na mesma lista você troca de um portal para outro.
+
+## Organizar em categorias
+
+As categorias agrupam os artigos por assunto. Em **Categorias**, clique em **Nova categoria**, preencha **Nome**, **Slug** e **Descrição** e clique em **Criar**. Cada categoria vale para um idioma.
+
+Para mudar a ordem dos artigos, abra a categoria e arraste os artigos na lista.
+
+## Escrever e publicar um artigo
+
+<Steps>
+  <Step title="Novo artigo">
+    Em **Artigos**, confira o idioma escolhido no topo da lista, porque o artigo é criado nele. Depois clique em **Novo artigo**.
+  </Step>
+  <Step title="Escreva">
+    Comece pelo título. Assim que ele é preenchido, o artigo é salvo como rascunho, e o que você escreve depois é salvo sozinho. No texto, digite `/` para ver as opções de formatação.
+  </Step>
+  <Step title="Escolha o autor e a categoria">
+    Os dois ficam logo abaixo do título. Em **Mais propriedades**, você muda o **Slug** e preenche **Meta título**, **Meta descrição** e **Meta tags**, usados pelos buscadores.
+  </Step>
+  <Step title="Confira e publique">
+    Clique em **Pré-visualizar** para ver como fica e em **Publicar** para colocar no ar.
+  </Step>
+</Steps>
+
+| Status | O cliente vê? |
+| --- | --- |
+| **Rascunho** | Não |
+| **Publicado** | Sim |
+| **Arquivado** | Não. Serve para guardar artigos antigos. |
+
+Quando você edita um artigo publicado, o cliente continua vendo a versão anterior até você clicar em **Publicar alterações**. Clique em **Alterações pendentes** para comparar as duas versões. Para desistir da edição, use **Descartar alterações** no menu ao lado do botão.
+
+<Warning>
+  Ao mudar o **Slug** de um artigo publicado, o endereço antigo para de funcionar, e os links que você já enviou também.
+</Warning>
+
+### Encontrar e mudar vários artigos
+
+A lista tem as abas **Todos os artigos**, **Rascunho**, **Publicado** e **Arquivado**, a busca e os filtros por autor e por categoria. Marque vários artigos para publicar, arquivar, voltar para rascunho, trocar a categoria ou excluir de uma vez. A exclusão é definitiva.
+
+## Idiomas
+
+Em **Localidades** ficam os idiomas do portal. Clique em **Nova localização**, escolha o idioma e o status: **Publicado** aparece para o cliente, e **Rascunho** fica escondido enquanto você escreve.
+
+No menu de cada idioma você encontra:
+
+- **Tornar padrão**: o idioma que abre primeiro.
+- **Mover para rascunho** ou **Publicar localidade**: esconde ou mostra o idioma.
+- **Localizar conteúdo**: nome, título e cabeçalho do portal naquele idioma.
+- **Selecionar conteúdo recomendado**: até 3 categorias e 6 artigos em destaque na página inicial.
+- **Excluir**: apaga o idioma, com os artigos e as categorias dele.
+
+## Configurações do portal
+
+| Aba | O que você muda |
+| --- | --- |
+| **Geral** | Logotipo, nome, cabeçalho, título da página, slug, link da página inicial e cor da marca. É aqui também que se exclui o portal. |
+| **Domínio** | Um endereço próprio para o portal. |
+| **Tema** | O leiaute, **Clássico** ou **Documentação**, e os links das redes sociais. |
+| **SEO** | Se o portal aparece no Google e em outros buscadores. |
+| **Integrações** | O chat do seu [site](/canais/site) dentro do portal e ferramentas de medição, como Google Analytics 4, Google Tag Manager e Meta Pixel. |
+
+<Note>
+  O domínio próprio depende de configuração do nosso lado. Antes de adicionar um, fale com o [suporte](/support).
+</Note>
+
+## Usar os artigos no atendimento
+
+Abra o canal em **Canais**, vá na aba **Configurações** e escolha o portal em **Centro de Ajuda**. Nas conversas desse canal, o botão **Inserir artigo na Central de Ajuda**, na caixa de resposta, procura um artigo e coloca o link na mensagem com **Inserir link**.

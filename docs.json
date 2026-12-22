@@ -74,6 +74,12 @@
             ]
           },
           {
+            "group": "Central de Ajuda",
+            "pages": [
+              "central-de-ajuda/visao-geral"
+            ]
+          },
+          {
             "group": "Relatórios",
             "pages": [
               "relatorios/visao-geral",
