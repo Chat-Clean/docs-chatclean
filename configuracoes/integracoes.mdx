@@ -54,7 +54,7 @@ A lista mostra o endereço de cada webhook. Use **Alterar** para mudar o endere�
 
 ## Painel de Aplicativos
 
-O **Painel de Aplicativos** mostra uma página sua dentro da conversa, numa aba ao lado das mensagens. Use para dar contexto ao agente sem sair do ChatClean, como os pedidos do cliente ou o histórico de pagamentos no seu sistema.
+O **Painel de Aplicativos** mostra uma página sua dentro da conversa, numa aba ao lado das mensagens. Use para dar contexto a quem atende sem sair do ChatClean, como os pedidos do cliente ou o histórico de pagamentos no seu sistema.
 
 <Steps>
   <Step title="Adicionar">
@@ -68,7 +68,7 @@ O **Painel de Aplicativos** mostra uma página sua dentro da conversa, numa aba 
   </Step>
 </Steps>
 
-A página recebe os dados da conversa aberta por `postMessage`, num evento do tipo `appContext` com a conversa, o contato e o agente atual. A sua página precisa ouvir o evento `message` da janela para ler esses dados.
+A página recebe os dados da conversa aberta por `postMessage`, num evento do tipo `appContext` com a conversa, o contato e o usuário atual. A sua página precisa ouvir o evento `message` da janela para ler esses dados.
 
 Na lista, use **Alterar aplicativo** para editar e **Excluir aplicativo** para apagar.
 
@@ -76,9 +76,9 @@ Na lista, use **Alterar aplicativo** para editar e **Excluir aplicativo** para a
 
 | Integração | O que faz |
 | --- | --- |
-| **Dialogflow** | Conecta um robô criado no Dialogflow a um canal, para fazer o primeiro atendimento antes de passar a conversa para um agente. |
-| **Tradutor do Google** | Traduz as mensagens dos clientes para o idioma do agente. |
-| **Cloudflare RealtimeKit** | Permite que o agente inicie chamadas de vídeo e voz com o cliente pela conversa. |
+| **Dialogflow** | Conecta um robô criado no Dialogflow a um canal, para fazer o primeiro atendimento antes de passar a conversa para a equipe. |
+| **Tradutor do Google** | Traduz as mensagens dos clientes para o idioma de quem atende. |
+| **Cloudflare RealtimeKit** | Permite iniciar chamadas de vídeo e voz com o cliente pela conversa. |
 
 Cada uma pede as credenciais da própria ferramenta ao conectar.
 

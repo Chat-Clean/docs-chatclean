@@ -1,6 +1,6 @@
 ---
 title: "Modelos do WhatsApp"
-description: "Veja os modelos de mensagem aprovados pela Meta nos seus canais do WhatsApp, sincronize e entenda as categorias Marketing e Utilidade."
+description: "Crie modelos de mensagem do WhatsApp, envie para a aprovação da Meta, sincronize e entenda as categorias Marketing e Utilidade."
 icon: "file-lines"
 ---
 
@@ -8,8 +8,36 @@ Modelos (templates) são mensagens aprovadas pela Meta. No WhatsApp, você só p
 
 A tela **Configurações → Modelos** mostra os modelos sincronizados de todos os seus canais do WhatsApp. Só administradores acessam essa tela.
 
+Canais conectados por [QR Code](/canais/whatsapp-qr-code) não usam modelos.
+
+## Criar um modelo
+
+<Steps>
+  <Step title="Novo modelo">
+    Em **Configurações → Modelos**, clique em **Novo modelo**.
+  </Step>
+  <Step title="Dados do modelo">
+    Escolha o **Canal**, o **Idioma** e a **Categoria** e dê um **Nome**, só com letras minúsculas, números e sublinhado, como `atualizacao_pedido`.
+  </Step>
+  <Step title="Mensagem">
+    Escreva o **Corpo**. Para um dado que muda a cada envio, como o nome do cliente, clique em **Inserir variável** e preencha um exemplo para ela.
+  </Step>
+  <Step title="Enviar">
+    Clique em **Enviar para aprovação**. O modelo fica pendente até a Meta aprovar ou rejeitar.
+  </Step>
+</Steps>
+
+| Campo | Limite |
+| --- | --- |
+| **Cabeçalho** (opcional) | 60 caracteres, só texto |
+| **Corpo** | 1.024 caracteres |
+| **Rodapé** (opcional) | 60 caracteres |
+| **Botões** (opcional) | Até 10, com texto de até 25 caracteres. No máximo 2 do tipo **Acessar site** e 1 do tipo **Ligar para telefone**. Os demais são **Resposta rápida**. |
+
+Numere as variáveis em sequência: `{{1}}`, `{{2}}` e assim por diante. Os idiomas são português do Brasil, inglês dos Estados Unidos, espanhol e espanhol da América Latina.
+
 <Note>
-  O ChatClean mostra os modelos, mas não cria nem edita modelos nessa tela. Para criar ou editar um modelo, use o gerenciador do seu provedor: a Meta, para números conectados pela API oficial do WhatsApp, ou o Twilio. Depois, sincronize.
+  O botão **Novo modelo** vale para canais da API oficial do WhatsApp. Para editar um modelo, criar um com imagem, vídeo ou documento, ou usar um número da Twilio, use o gerenciador do provedor e depois [sincronize](#sincronizar).
 </Note>
 
 ## A lista de modelos

@@ -1,10 +1,12 @@
 ---
-title: WhatsApp
+title: WhatsApp (API oficial)
 description: "Conecte o número do WhatsApp Business da sua empresa pela API oficial da Meta, com o cadastro incorporado."
 icon: "whatsapp"
 ---
 
 O ChatClean usa a API oficial do WhatsApp Business (Cloud API) da Meta. A conexão é feita pelo cadastro incorporado da Meta: você entra com a sua conta, usa o portfólio empresarial (Business Manager) da sua empresa e o seu próprio número. Não há configuração manual de webhook.
+
+Para ligar um número só com a leitura de um código, sem a API da Meta, veja [WhatsApp por QR Code](/canais/whatsapp-qr-code) e compare os dois.
 
 ## Antes de começar
 
@@ -27,8 +29,8 @@ O ChatClean usa a API oficial do WhatsApp Business (Cloud API) da Meta. A conex�
   <Step title="Conclua na janela da Meta">
     Entre com a sua conta, escolha o portfólio empresarial da sua empresa e o número do WhatsApp, e siga os passos até o fim. Enquanto isso, o ChatClean mostra "Por favor, complete a configuração do negócio na janela da Meta...".
   </Step>
-  <Step title="Adicione os agentes">
-    O ChatClean configura o número e abre a etapa **Agentes**. Escolha quem vai atender e clique em **Adicionar agentes**.
+  <Step title="Adicione os usuários">
+    O ChatClean configura o número e abre a etapa **Usuários**. Escolha quem vai atender e clique em **Adicionar usuários**.
   </Step>
   <Step title="Teste">
     A tela final mostra um código QR. Escaneie com o celular para mandar uma mensagem de teste ao número.
@@ -57,6 +59,20 @@ O WhatsApp só permite mensagem livre até 24 horas depois da última mensagem d
 Para falar com o contato fora da janela, ou para começar uma conversa, envie um modelo de mensagem aprovado pela Meta. Os modelos ficam em **Configurações → Modelos**. Veja [Modelos do WhatsApp](/configuracoes/modelos-whatsapp).
 
 Para enviar um modelo a muitos contatos de uma vez, use uma [campanha do WhatsApp](/campanhas/visao-geral).
+
+### Início direto
+
+Com o início direto, quem atende digita a mensagem normalmente, mesmo com a janela fechada, e o texto sai dentro de um modelo, sem abrir o seletor.
+
+1. Crie um modelo com uma única variável no corpo e espere a aprovação da Meta.
+2. Nas configurações do canal, na aba **Configurações**, vá até **Início direto (janela de 24h fechada)**.
+3. Escolha o modelo em **Template padrão de início direto** e clique em **Salvar**.
+
+A lista mostra só modelos aprovados com uma única variável no corpo. O envio é cobrado pela Meta como qualquer modelo.
+
+## Fotos e vídeos
+
+O ChatClean converte sozinho as fotos acima de 5 MB e os vídeos no formato `.mov`, comuns no iPhone, para o que o WhatsApp aceita.
 
 ## Configurações do canal
 

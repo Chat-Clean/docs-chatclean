@@ -1,10 +1,10 @@
 ---
 title: "Robôs"
-description: "Conecte um robô próprio a um canal por webhook para fazer o primeiro atendimento e passar a conversa para um agente."
+description: "Conecte um robô próprio a um canal por webhook para fazer o primeiro atendimento e passar a conversa para a equipe."
 icon: "robot"
 ---
 
-Um robô (agent bot) é um serviço seu, fora do ChatClean, que recebe os eventos das conversas por webhook e responde pela API. Ele faz o primeiro atendimento e passa a conversa para um agente humano quando for preciso.
+Um robô (agent bot) é um serviço seu, fora do ChatClean, que recebe os eventos das conversas por webhook e responde pela API. Ele faz o primeiro atendimento e passa a conversa para uma pessoa da equipe quando for preciso.
 
 Para montar um chatbot sem programar, use os [Fluxos](/automacao/fluxos). Não use um robô e um fluxo no mesmo canal.
 
@@ -17,7 +17,7 @@ Os robôs ficam em **Automação → Robôs**, no menu lateral. Só administrado
 3. A cada evento nesse canal (mensagem criada, conversa aberta, conversa resolvida e outros), o ChatClean envia os dados para a URL do robô.
 4. O seu serviço responde ao cliente pela [API](/api-reference/introduction), usando o **Token de acesso** do robô.
 
-Com um robô ativo no canal, as conversas novas começam com o status pendente (filtro **Pendentes** na lista de conversas): elas ficam com o robô até serem abertas para a equipe. Para passar a conversa a um agente, o seu serviço muda o status da conversa para aberta.
+Com um robô ativo no canal, as conversas novas começam com o status pendente (filtro **Pendentes** na lista de conversas): elas ficam com o robô até serem abertas para a equipe. Para passar a conversa à equipe, o seu serviço muda o status da conversa para aberta.
 
 <Note>
   Se a entrega do webhook falhar numa mensagem, a conversa pendente é marcada como aberta e aparece para a equipe com o aviso "A conversa foi marcada como aberta pelo sistema devido a um erro com o robô de atendimento."

@@ -4,7 +4,7 @@ description: "Autentique com o seu token de acesso e chame a API REST do ChatCle
 icon: "book-open"
 ---
 
-A API REST do ChatClean permite que scripts e integrações façam o que você faz no app: criar e listar conversas, enviar mensagens, atribuir conversas, gerenciar contatos, etiquetas, times, canais, respostas prontas, automações e webhooks, e ler os relatórios de atendimento.
+A API REST do ChatClean permite que scripts e integrações façam o que você faz no app: criar e listar conversas, enviar mensagens, atribuir conversas, gerenciar contatos, etiquetas, departamentos, canais, respostas prontas, automações e webhooks, e ler os relatórios de atendimento.
 
 ## URL base
 
@@ -30,7 +30,11 @@ O cabeçalho antigo `api_access_token: SEU_TOKEN` continua aceito, mas use o Bea
 
 O token pessoal fica no seu perfil: clique no seu nome, no canto superior direito, escolha **Configurações do Perfil** e copie o **Token de acesso**. O botão **Reiniciar** gera um token novo e invalida o anterior. Veja [Perfil](/configuracoes/perfil).
 
-O token age com as suas permissões: um agente só enxerga, pela API, o que ele enxerga no app. Para integrações da empresa, prefira o token de um usuário administrador criado para isso.
+O token age com as suas permissões: quem tem a função **Usuário** só enxerga, pela API, o que enxerga no app. Para integrações da empresa, prefira o token de um usuário administrador criado para isso.
+
+<Note>
+  Os nomes da API vêm em inglês: `agents` são os **Usuários** da tela, `teams` são os **Departamentos** e `inboxes` são os **Canais**.
+</Note>
 
 <Warning>
   Trate o token como uma senha. Não o coloque em código que roda no navegador nem o envie para um repositório. Se ele vazar, clique em **Reiniciar** no perfil.
@@ -49,7 +53,7 @@ As rotas que começam em `/public/api/v1/inboxes/{inbox_identifier}` formam a AP
 | Código | Quando acontece |
 | --- | --- |
 | `401` | Token ausente, inválido ou reiniciado. |
-| `403` | O token não tem permissão para a rota (por exemplo, um agente tentando uma rota de administrador). |
+| `403` | O token não tem permissão para a rota (por exemplo, alguém com a função **Usuário** tentando uma rota de administrador). |
 | `404` | O recurso não existe nesta conta, ou o token não enxerga esse recurso. |
 | `422` | Parâmetros inválidos. O corpo da resposta diz o que corrigir. |
 | `429` | Muitas requisições em pouco tempo. Espere e tente de novo. |

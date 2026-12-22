@@ -1,0 +1,74 @@
+---
+title: "Assistente de IA"
+description: "Crie um assistente que responde os clientes com as perguntas frequentes da sua empresa e passa a conversa para a equipe quando precisa."
+icon: "sparkles"
+---
+
+O assistente de IA faz o primeiro atendimento nos canais que você escolher. Ele responde com base nas FAQs que você cadastra e transfere a conversa para a equipe quando não sabe a resposta.
+
+<Info>
+  O menu **IA** só aparece quando a equipe ChatClean libera o recurso para a sua conta. Para pedir, fale com o [suporte](/support). Só administradores criam e configuram assistentes. Em algumas telas, a IA aparece com o nome **Captain**.
+</Info>
+
+## Criar o assistente
+
+<Steps>
+  <Step title="Crie">
+    Abra o menu **IA** e clique em **Criar um novo assistente**. Preencha **Nome**, **Descrição** e **Nome do Produto**. Para criar mais de um, abra a lista de assistentes no topo da tela e clique em **Criar Assistente**.
+  </Step>
+  <Step title="Cadastre as FAQs">
+    Em **IA → FAQs**, clique em **Criar nova FAQ** e escreva a pergunta e a resposta. Repita para cada dúvida comum dos clientes.
+  </Step>
+  <Step title="Ajuste as respostas">
+    Em **IA → Configurações**, escreva a **Mensagem de transferência**, as **Diretrizes de resposta** e as **Proteções**.
+  </Step>
+  <Step title="Teste">
+    Em **IA → Playground**, converse com o assistente como se fosse um cliente. Os testes não chegam a ninguém, mas usam o limite mensal de IA.
+  </Step>
+  <Step title="Conecte um canal">
+    Em **IA → Canais**, clique em **Conectar um novo canal** e escolha o canal. Cada canal tem no máximo um assistente.
+  </Step>
+</Steps>
+
+<Warning>
+  Use um só atendimento automático por canal. Não conecte um assistente a um canal que já tem um [fluxo](/automacao/fluxos) ou um [robô](/automacao/robos) ativo.
+</Warning>
+
+## FAQs
+
+As FAQs são o que o assistente sabe sobre a sua empresa. Ele usa só as aprovadas.
+
+- Escreva a pergunta do jeito que o cliente faz.
+- Trate um assunto por FAQ, com a resposta completa.
+- Atualize a FAQ quando um preço, prazo ou horário mudar.
+
+## Configurações
+
+| Item | O que faz |
+| --- | --- |
+| **Mensagem de transferência** | O texto que o cliente recebe quando a conversa vai para a equipe. |
+| **Diretrizes de resposta** | O tom e o formato das respostas, como "respostas curtas e cordiais". |
+| **Proteções** | O que o assistente não deve responder, como descontos ou assuntos fora da empresa. |
+| **Excluir Assistente** | Apaga o assistente e as FAQs dele, e o remove dos canais. Não dá para desfazer. |
+
+## Como ele atende
+
+As conversas novas do canal começam com o status pendente e ficam na aba **Com a IA**. O assistente responde enquanto a conversa estiver pendente.
+
+Ele transfere para a equipe quando:
+
+- não encontra a resposta nas FAQs;
+- o cliente pede para falar com uma pessoa;
+- chega um tipo de mensagem que o canal não consegue entregar;
+- a conta está sem limite de IA, ou o limite do mês acabou;
+- acontece um erro na resposta.
+
+Na transferência, o cliente recebe a **Mensagem de transferência**, e a conversa abre no **Departamento padrão** do canal, se houver um. Veja [Fluxo de atendimento](/canais/visao-geral#fluxo-de-atendimento).
+
+Quando alguém da equipe responde, pelo ChatClean ou pelo celular, a conversa abre e o assistente para. Para assumir antes, clique em **Aceitar** no topo da conversa.
+
+Para entender áudios, a conta precisa da [transcrição de áudio](/configuracoes/conta#transcrever-mensagens-de-áudio) ligada.
+
+## Custo
+
+O assistente usa o [limite mensal de IA](/vendas/ia-do-pipeline#limite-mensal-de-ia) da conta, definido pela equipe ChatClean. Sem limite, as conversas vão direto para a equipe.

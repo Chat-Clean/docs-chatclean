@@ -1,6 +1,6 @@
 ---
 title: "Conceitos"
-description: "Os termos que aparecem em todo o ChatClean: conversa, contato, canal, agente, time, etiqueta, status e atribuição."
+description: "Os termos que aparecem em todo o ChatClean: conversa, contato, canal, usuário, departamento, etiqueta, status e atribuição."
 icon: "book"
 ---
 
@@ -24,24 +24,24 @@ Um **canal** é a porta de entrada das mensagens: um número de WhatsApp, uma co
   As suas notificações (menções e conversas atribuídas a você) ficam em **Atendimentos → Notificações**. Veja [Notificações](/atendimento/notificacoes).
 </Note>
 
-## Agente
+## Usuário
 
-Um **agente** é uma pessoa da sua equipe que usa o ChatClean. Cada agente tem uma de duas funções:
+Um **usuário** é uma pessoa da sua equipe que usa o ChatClean. Cada usuário tem uma de duas funções:
 
 | Função | O que pode fazer |
 | --- | --- |
 | **Administrador** | Vê as conversas de todos os canais, acessa o **Ao vivo**, as configurações da conta, exclui conversas e contatos, importa e exporta contatos. |
-| **Agente** | Vê as conversas dos canais em que é membro e atende essas conversas. Em **Contatos** e no **Funil de vendas**, vê só os contatos e negócios dele. |
+| **Usuário** | Vê as conversas dos canais em que é membro e atende essas conversas. Em **Contatos** e no **Funil de vendas**, vê só os contatos e negócios dele. |
 
-Os agentes são cadastrados em **Configurações → Agentes**. Veja [Agentes](/configuracoes/agentes).
+Os usuários são cadastrados em **Configurações → Usuários**. Veja [Usuários](/configuracoes/usuarios).
 
 ### Disponibilidade
 
-Cada agente tem uma disponibilidade: **Online**, **Ocupado** ou **Offline**. Você muda a sua no menu do seu perfil, na [barra superior](/getting-started/navegacao). A atribuição automática só entrega conversas para quem está **Online**.
+Cada usuário tem uma disponibilidade: **Online**, **Ocupado** ou **Offline**. Você muda a sua no menu do seu perfil, na [barra superior](/getting-started/navegacao). A atribuição automática só entrega conversas para quem está **Online**.
 
-## Time
+## Departamento
 
-Um **time** é um grupo de agentes, como "Vendas" ou "Suporte". Uma conversa pode ser atribuída a um time e, ao mesmo tempo, a um agente desse time. No **Ao vivo**, os times aparecem como **Departamentos**. Veja [Times](/configuracoes/times).
+Um **departamento** é um grupo de usuários, como "Vendas" ou "Suporte". Uma conversa pode ser atribuída a um departamento e, ao mesmo tempo, a um usuário desse departamento. Veja [Departamentos](/configuracoes/departamentos).
 
 ## Etiqueta
 
@@ -74,12 +74,12 @@ Na lista de [Conversas](/atendimento/conversas), cada aba mostra um recorte dess
 
 ## Atribuição
 
-Atribuir é definir quem cuida da conversa. Cada conversa tem um **Agente atribuído** e um **Time atribuído**, e os dois podem ficar vazios.
+Atribuir é definir quem cuida da conversa. Cada conversa tem um **Usuário atribuído** e um **Departamento atribuído**, e os dois podem ficar vazios.
 
-- **Manual:** no painel do contato, em **Ações da conversa**, escolha o agente e o time, ou clique em **Atribuir a mim**. Também dá para atribuir várias conversas de uma vez pela seleção múltipla, na [lista de conversas](/atendimento/conversas), ou arrastar conversas no [Ao vivo](/atendimento/ao-vivo).
-- **Automática:** com **Habilitar atribuição automática** ligada nas configurações do canal, o ChatClean distribui as conversas novas em rodízio entre os agentes do canal que estão **Online**. Quando uma conversa vai para um time com **Permitir atribuição automática para este time.** ligada, o ChatClean escolhe um membro desse time que esteja **Online**.
+- **Manual:** no painel do contato, em **Ações da conversa**, escolha o usuário e o departamento, ou clique em **Atribuir a mim**. Também dá para atribuir várias conversas de uma vez pela seleção múltipla, na [lista de conversas](/atendimento/conversas), ou arrastar conversas no [Ao vivo](/atendimento/ao-vivo).
+- **Automática:** com **Habilitar atribuição automática** ligada nas configurações do canal, o ChatClean distribui as conversas novas em rodízio entre os usuários do canal que estão **Online**. Quando uma conversa vai para um departamento com **Permitir atribuição automática para este departamento.** ligada, o ChatClean escolhe um membro desse departamento que esteja **Online**.
 
-Uma conversa sem agente atribuído aparece na aba **Pendentes** e no cartão **Pendentes** do Ao vivo.
+Uma conversa sem usuário atribuído aparece na aba **Pendentes** e no cartão **Pendentes** do Ao vivo.
 
 ## Prioridade
 
@@ -88,7 +88,7 @@ A **Prioridade** ajuda a decidir o que atender primeiro: **Nenhuma**, **Urgente*
 ## Nota interna, menção e participantes
 
 - Uma **nota interna** é uma mensagem que só a equipe vê. O contato nunca recebe.
-- Numa nota interna, digite **@** para **mencionar** um agente ou um time. Quem é mencionado recebe uma notificação e vê a conversa na visão **Menções**.
-- **Participantes** são agentes que acompanham uma conversa sem estar atribuídos a ela. Quem participa recebe notificação das mensagens novas e vê a conversa na visão **Participantes**.
+- Numa nota interna, digite **@** para **mencionar** um usuário ou um departamento. Quem é mencionado recebe uma notificação e vê a conversa na visão **Menções**.
+- **Participantes** são usuários que acompanham uma conversa sem estar atribuídos a ela. Quem participa recebe notificação das mensagens novas e vê a conversa na visão **Participantes**.
 
 Veja [Atender uma conversa](/atendimento/responder).

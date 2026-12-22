@@ -1,0 +1,54 @@
+---
+title: "Departamentos"
+description: "Agrupe usuários por área, como Vendas ou Suporte, atribua conversas ao departamento e deixe o ChatClean distribuir entre os membros."
+icon: "people-group"
+---
+
+Um departamento reúne usuários com a mesma responsabilidade, como Vendas ou Suporte. Você atribui uma conversa ao departamento e todos os membros acompanham. Um usuário pode estar em vários departamentos.
+
+Os departamentos ficam em **Configurações → Departamentos**. Só administradores acessam essa tela.
+
+## Criar um departamento
+
+<Steps>
+  <Step title="Criar novo departamento">
+    Em **Configurações → Departamentos**, clique em **Criar novo departamento**.
+  </Step>
+  <Step title="Detalhes">
+    Preencha **Nome do Departamento** e **Descrição do departamento**. Deixe marcado **Permitir atribuição automática para este departamento.** se quiser que o ChatClean distribua as conversas entre os membros (veja abaixo). Clique em **Criar novo departamento**.
+  </Step>
+  <Step title="Usuários">
+    Selecione os usuários do departamento, ou use **Selecionar todos os usuários**, e clique em **Adicionar usuários**.
+  </Step>
+  <Step title="Finalizar">
+    Clique em **Finalizar**.
+  </Step>
+</Steps>
+
+## Atribuição dentro do departamento
+
+Quando uma conversa é atribuída a um departamento e a opção **Permitir atribuição automática para este departamento.** está ligada, o ChatClean escolhe um usuário do departamento para a conversa:
+
+- Só entram na escolha os membros do departamento que também fazem parte do canal da conversa.
+- Só usuários com a disponibilidade **Online** recebem conversas.
+- A distribuição é em rodízio entre os usuários que atendem a essas condições.
+
+Se a conversa já tinha um usuário que não é membro do departamento, esse usuário sai da conversa. Com a opção desligada, o ChatClean não escolhe ninguém: a conversa fica com o departamento até um membro assumir.
+
+<Tip>
+  Para mandar conversas para um departamento sem fazer isso à mão, use uma [regra de automação](/automacao/regras) com a ação **Atribuir um Departamento**.
+</Tip>
+
+Os departamentos também aparecem no menu lateral, em **Atendimentos → Departamentos**, para ver só as conversas de cada departamento. O desempenho de cada departamento fica no relatório **Departamento**, em [Relatórios de atendimento](/relatorios/atendimento).
+
+## Editar um departamento
+
+Na lista, clique em **Editar departamento**. A edição tem três etapas:
+
+- **Detalhes do departamento**: nome, descrição e a atribuição automática. Salve com **Atualizar departamento**.
+- **Alterar usuários**: inclua ou retire membros e clique em **Atualizar usuários no departamento**.
+- **Finalizar**.
+
+## Excluir um departamento
+
+Clique em **Excluir** e digite o nome do departamento para confirmar. As conversas que estavam atribuídas a ele ficam sem departamento.

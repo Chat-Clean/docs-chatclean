@@ -1,0 +1,72 @@
+---
+title: "WhatsApp por QR Code"
+description: "Conecte um número de WhatsApp lendo um QR Code, como no WhatsApp Web, e saiba o que muda em relação à API oficial."
+icon: "qrcode"
+---
+
+O **WhatsApp Web (QR Code)** liga ao ChatClean um número que já funciona no celular, sem passar pelo cadastro da Meta. O número continua funcionando no aparelho.
+
+<Warning>
+  Esta conexão não é oficial da Meta. O WhatsApp pode banir o número, principalmente com envio de mensagens em massa. Para o número principal da empresa, prefira a [API oficial](/canais/whatsapp).
+</Warning>
+
+## API oficial ou QR Code
+
+| | API oficial | QR Code |
+| --- | --- | --- |
+| Conexão | Cadastro na Meta, com portfólio empresarial | Leitura do código com o celular |
+| Janela de 24 horas | Fora dela, só modelo aprovado | Não se aplica |
+| [Modelos](/configuracoes/modelos-whatsapp) e [campanhas](/campanhas/visao-geral) | Sim | Não |
+| Risco de banimento por usar conexão não oficial | Não | Sim |
+| Ícone no ChatClean | Balão com engrenagem | Símbolo do WhatsApp |
+
+## Conectar o número
+
+Só administradores conectam canais. Tenha em mãos o celular com o WhatsApp do número.
+
+<Steps>
+  <Step title="Escolha o WhatsApp Web">
+    Em **Canais → Adicionar canal**, clique em **WhatsApp** e depois em **WhatsApp Web (QR Code)**.
+  </Step>
+  <Step title="Informe o nome e o número">
+    Preencha o nome do canal e o número com o código do país, sem espaços, no formato `+55DDDNÚMERO`. Clique em **Criar canal do WhatsApp**.
+  </Step>
+  <Step title="Adicione os usuários">
+    Escolha quem vai atender e clique em **Adicionar usuários**.
+  </Step>
+  <Step title="Decida sobre as mensagens antigas">
+    Na tela final, marque **Sincronizar mensagens antigas** se quiser trazer as conversas dos últimos 3 dias. Marque antes de conectar.
+  </Step>
+  <Step title="Leia o QR Code">
+    Clique em **Conectar**. No celular, abra o WhatsApp, vá em **Aparelhos conectados → Conectar um aparelho** e aponte a câmera para o código. Quando o status mudar para **Conectado**, o canal está pronto.
+  </Step>
+</Steps>
+
+<Warning>
+  Leia o QR Code antes de sair da tela final. É nela que o código aparece.
+</Warning>
+
+As conversas antigas chegam resolvidas, menos as que terminam com uma mensagem do contato. A equipe não recebe notificação delas.
+
+## Como funciona no dia a dia
+
+- Entram só conversas diretas. Mensagens de grupos não aparecem no ChatClean.
+- O que você envia pelo celular também aparece na conversa.
+- Você recebe texto, imagem, figurinha, áudio, vídeo, documento, localização e contato.
+- Se um arquivo não vier com a mensagem, a conversa mostra **Arquivo não baixado**. Clique em **Baixar de novo**.
+- Cada arquivo enviado vira uma mensagem separada.
+
+## Status da conexão
+
+| Status | O que significa |
+| --- | --- |
+| **Conectado** | O número está recebendo e enviando. |
+| **Aguardando a leitura do QR Code** | O código está na tela, à espera do celular. |
+| **Desconectado** | O número não recebe nem envia pelo ChatClean. |
+| **Pausado pelo servidor** | A conexão foi pausada. |
+
+## Se o número desconectar
+
+A conexão cai quando alguém remove o aparelho no celular, em **Aparelhos conectados**, ou quando o WhatsApp bane o número. Os administradores recebem um e-mail, e o ChatClean mostra uma faixa no topo da tela.
+
+Para gerar um QR Code novo, fale com o [suporte](/support) e informe o nome do canal.

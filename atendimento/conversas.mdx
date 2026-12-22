@@ -6,7 +6,7 @@ icon: "comments"
 
 **Conversas** é onde a equipe atende. Abra pelo botão **Atendimentos**, na [barra superior](/getting-started/navegacao), ou pelo menu lateral, em **Atendimentos → Conversas**. A lista fica à esquerda e a conversa aberta, à direita.
 
-Os agentes veem as conversas dos canais em que são membros. Os administradores veem as de todos os canais. Veja [Conceitos](/getting-started/conceitos#agente).
+Os usuários veem as conversas dos canais em que são membros. Os administradores veem as de todos os canais. Veja [Conceitos](/getting-started/conceitos#usuário).
 
 ## O topo da lista
 
@@ -15,7 +15,7 @@ No topo ficam o campo de busca e, dentro dele, os botões de filtro, ordenação
 - **Contatos**: abre a tela de [Contatos](/atendimento/contatos).
 - **Nova conversa** (o balão com **+**): começa um atendimento. Veja [Nova conversa](#nova-conversa).
 
-Quando a lista mostra só um canal, time ou etiqueta, o nome aparece acima da busca.
+Quando a lista mostra só um canal, departamento ou etiqueta, o nome aparece acima da busca.
 
 ## Abas
 
@@ -40,7 +40,7 @@ O menu **Mais** abre:
 | Item | O que faz |
 | --- | --- |
 | **Adiadas** | As suas conversas adiadas. |
-| **Todos** | Mostra todas as conversas abertas, de qualquer agente ou sem agente. |
+| **Todos** | Mostra todas as conversas abertas, de qualquer usuário ou sem usuário. |
 | **Menções** | Conversas em que alguém mencionou você numa nota interna. |
 | **Participantes** | Conversas em que você é participante. |
 | **Não atendidas** | Conversas que ainda não tiveram a primeira resposta ou em que o contato está esperando resposta. |
@@ -56,7 +56,7 @@ Cada conversa da lista mostra:
 - o nome, a primeira etiqueta (as outras entram no **+1**, **+2** e assim por diante) e a hora da última resposta, ou há quanto tempo foi, depois de 24 horas;
 - um trecho da última mensagem, as mensagens não lidas e o número da conversa (**#1234**);
 - o canal, na cor da rede (por exemplo, verde para o WhatsApp e rosa para o Instagram);
-- o atendente, em azul, e o time, em vermelho;
+- o atendente, em azul, e o departamento, em vermelho;
 - a prioridade, quando há uma.
 
 ## Buscar
@@ -81,7 +81,7 @@ Clique no ícone de funil (**Filtrar conversas**), dentro do campo de busca, par
   </Step>
 </Steps>
 
-Você pode filtrar por **Status**, **Prioridade**, **Agente atribuído**, **Canal**, **Nome do Time**, **Contato**, **Identificador da conversa**, **Nome da campanha**, **Etiquetas**, **Idioma do navegador**, **Link de origem**, **Criado em**, **Última atividade** e pelos atributos personalizados da conversa. Veja [Atributos personalizados](/configuracoes/atributos-personalizados).
+Você pode filtrar por **Status**, **Prioridade**, **Usuário atribuído**, **Canal**, **Nome do Departamento**, **Contato**, **Identificador da conversa**, **Nome da campanha**, **Etiquetas**, **Idioma do navegador**, **Link de origem**, **Criado em**, **Última atividade** e pelos atributos personalizados da conversa. Veja [Atributos personalizados](/configuracoes/atributos-personalizados).
 
 Com um filtro aplicado, as abas e a busca saem do topo e aparecem os botões **Limpar filtros**, **Salvar filtro** e **Filtrar conversas**.
 
@@ -121,8 +121,8 @@ Para agir em várias conversas de uma vez:
 | **Atribuir rótulo** | Coloca as etiquetas escolhidas em todas as conversas selecionadas. |
 | **Remover etiquetas** | Tira as etiquetas escolhidas das conversas selecionadas. |
 | **Alterar status** | **Resolver**, **Reabrir** ou **Adiar** as conversas. As opções mudam conforme o status das selecionadas. **Resolver** pede um [motivo de fechamento](/configuracoes/motivos-de-fechamento), que vale para todas. |
-| **Atribuir Agente** | Atribui as conversas a um agente, ou remove o agente com **Nenhuma**. O ChatClean pede confirmação. |
-| **Atribuir time** | Atribui as conversas a um time, ou remove o time com **Nenhum**. O ChatClean pede confirmação. |
+| **Atribuir Usuário** | Atribui as conversas a um usuário, ou remove o usuário com **Nenhuma**. O ChatClean pede confirmação. |
+| **Atribuir departamento** | Atribui as conversas a um departamento, ou remove o departamento com **Nenhum**. O ChatClean pede confirmação. |
 | **Executar macro** | Roda uma macro em todas as conversas. Veja [Macros](/automacao/macros). |
 
 A caixa da barra marca ou desmarca todas as conversas da lista. Ela só seleciona as conversas já carregadas: "Conversas visíveis nesta página só estão selecionadas." **Limpar** desfaz a seleção. Clique de novo no botão de seleção (**Sair da seleção**) para sair.
@@ -138,18 +138,18 @@ Clique com o botão direito numa conversa da lista para abrir o menu dela:
 | **Adiar** | Adia a conversa até a data escolhida. |
 | **Prioridade** | Define **Nenhuma**, **Urgente**, **Alta**, **Média** ou **Baixa**. |
 | **Atribuir etiqueta** | Coloca ou tira etiquetas. Clicar numa etiqueta que a conversa já tem tira a etiqueta. |
-| **Atribuir Agente** | Escolhe o agente. |
-| **Atribuir time** | Escolhe o time. |
+| **Atribuir Usuário** | Escolhe o usuário. |
+| **Atribuir departamento** | Escolhe o departamento. |
 | **Abrir em nova aba** | Abre a conversa numa aba nova do navegador. |
 | **Copiar link da conversa** | Copia o endereço da conversa. |
 | **Excluir conversa** | Exclui a conversa. Só administradores veem esta opção. |
 
-## Pastas, times e etiquetas no menu lateral
+## Pastas, departamentos e etiquetas no menu lateral
 
 Abaixo de **Conversas**, o grupo **Atendimentos** do menu lateral tem três listas que abrem a lista de conversas já filtrada:
 
 - **Pastas**: os filtros que você salvou.
-- **Times**: os times de que você faz parte.
+- **Departamentos**: os departamentos de que você faz parte.
 - **Etiquetas**: as etiquetas marcadas com **Exibir etiqueta na barra lateral**. Veja [Etiquetas](/configuracoes/etiquetas).
 
 Cada lista pode ser recolhida. Use **Ordenar** ao lado do nome da lista para ordenar os itens por data de criação ou em ordem alfabética.

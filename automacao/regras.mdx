@@ -4,7 +4,7 @@ description: "Crie regras que agem sozinhas nas conversas: um evento dispara a r
 icon: "bolt"
 ---
 
-Uma regra de automação faz por você tarefas repetitivas, como adicionar etiquetas, atribuir a conversa a um time ou enviar uma mensagem. Ela tem três partes:
+Uma regra de automação faz por você tarefas repetitivas, como adicionar etiquetas, atribuir a conversa a um departamento ou enviar uma mensagem. Ela tem três partes:
 
 - **Evento**: o que dispara a regra.
 - **Condições**: o que a conversa precisa ter para a regra seguir.
@@ -44,7 +44,7 @@ As regras ficam em **Automação → Automação**, no menu lateral. Só adminis
 | Evento | Quando dispara |
 | --- | --- |
 | **Conversa Criada** | Quando uma nova conversa começa. |
-| **Conversa Atualizada** | Quando algum dado da conversa muda, como status, agente, time ou etiquetas. |
+| **Conversa Atualizada** | Quando algum dado da conversa muda, como status, usuário, departamento ou etiquetas. |
 | **Conversa Aberta** | Quando a conversa passa para aberta. |
 | **Conversa Resolvida** | Quando a conversa é resolvida. |
 | **Mensagem Criada** | Quando uma mensagem é enviada ou recebida na conversa. |
@@ -66,7 +66,7 @@ Outras dependem do evento:
 | Condição | Eventos |
 | --- | --- |
 | **Status** | **Conversa Criada**, **Conversa Atualizada**, **Mensagem Criada** |
-| **Agente atribuído** e **Time** | **Conversa Atualizada**, **Conversa Aberta**, **Conversa Resolvida**, **Mensagem Criada** |
+| **Usuário atribuído** e **Departamento** | **Conversa Atualizada**, **Conversa Aberta**, **Conversa Resolvida**, **Mensagem Criada** |
 | **Idioma do navegador**, **Assunto do e-mail**, **País/região**, **Link de origem** | **Conversa Criada**, **Conversa Atualizada**, **Conversa Aberta**, **Conversa Resolvida** |
 | **Tipo da Mensagem**, **Mensagem Privada**, **Conteúdo da mensagem** | **Mensagem Criada** |
 
@@ -78,12 +78,12 @@ Os [atributos personalizados](/configuracoes/atributos-personalizados) de contat
 
 | Ação | O que faz |
 | --- | --- |
-| **Atribuir ao Agente** | Atribui a conversa a um agente. A opção **Último Agente que Respondeu** devolve a conversa a quem respondeu por último. |
-| **Atribuir um Time** | Atribui a conversa a um [time](/configuracoes/times). |
-| **Remove Assigned Agent** | Tira o agente atribuído. |
-| **Remover Time Atribuído** | Tira o time atribuído. |
+| **Atribuir ao Usuário** | Atribui a conversa a um usuário. A opção **Último Usuário que Respondeu** devolve a conversa a quem respondeu por último. |
+| **Atribuir um Departamento** | Atribui a conversa a um [departamento](/configuracoes/departamentos). |
+| **Remove Assigned Agent** | Tira o usuário atribuído. |
+| **Remover Departamento Atribuído** | Tira o departamento atribuído. |
 | **Adicionar uma Etiqueta** / **Remover uma Etiqueta** | Coloca ou tira [etiquetas](/configuracoes/etiquetas) da conversa. |
-| **Enviar um e-mail para o Time** | Envia um e-mail com a mensagem que você escrever para os membros dos times escolhidos. |
+| **Enviar um e-mail para o Departamento** | Envia um e-mail com a mensagem que você escrever para os membros dos departamentos escolhidos. |
 | **Enviar uma transcrição por e-mail** | Envia o histórico da conversa para um e-mail. A opção **Usar o e-mail do contato** usa o e-mail cadastrado do cliente. |
 | **Silenciar Conversa** | Silencia a conversa. |
 | **Adiar Conversa** | Adia a conversa. |
@@ -97,7 +97,7 @@ Os [atributos personalizados](/configuracoes/atributos-personalizados) de contat
 | **Alterar Prioridade** | Define a prioridade: **Nenhuma**, **Baixa**, **Média**, **Alta** ou **Urgente**. |
 
 <Tip>
-  No texto de **Enviar Mensagem**, digite `{{` para inserir variáveis, como `{{contact.name}}` (nome do contato) ou `{{agent.name}}` (nome do agente). O mesmo vale para as [Respostas Prontas](/automacao/respostas-prontas).
+  No texto de **Enviar Mensagem**, digite `{{` para inserir variáveis, como `{{contact.name}}` (nome do contato) ou `{{agent.name}}` (nome do usuário). O mesmo vale para as [Respostas Prontas](/automacao/respostas-prontas).
 </Tip>
 
 ## Gerenciar as regras
@@ -112,10 +112,10 @@ A lista mostra o **Nome**, se a regra está **Ativo** e quando foi **Criado em**
 ## Exemplos
 
 <AccordionGroup>
-  <Accordion title="Mandar conversas do WhatsApp para o time de vendas">
+  <Accordion title="Mandar conversas do WhatsApp para o departamento de vendas">
     - **Evento**: **Conversa Criada**
     - **Condição**: **Canal** **Igual a** canal do WhatsApp
-    - **Ação**: **Atribuir um Time** → Vendas
+    - **Ação**: **Atribuir um Departamento** → Vendas
   </Accordion>
   <Accordion title="Marcar como urgente quando o cliente falar em cancelamento">
     - **Evento**: **Mensagem Criada**
