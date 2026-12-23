@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp por QR Code"
-description: "Conecte um número de WhatsApp lendo um QR Code, como no WhatsApp Web, receba as mensagens dos grupos e saiba o que muda em relação à API oficial."
+description: "Conecte um número de WhatsApp lendo um QR Code, como no WhatsApp Web, receba as mensagens dos grupos, recuse ligações e saiba o que muda em relação à API oficial."
 icon: "qrcode"
 ---
 
@@ -75,6 +75,37 @@ A partir daí, cada grupo que recebe uma mensagem vira uma conversa na aba **Gru
 <Warning>
   Se dois números seus estão no mesmo grupo, ligue a opção em apenas um deles. Com os dois ligados, cada mensagem do grupo aparece duas vezes.
 </Warning>
+
+## Rejeitar ligações
+
+Se a equipe não atende por telefone, o canal pode recusar as ligações de voz e de vídeo que chegam no número e avisar quem ligou. A opção vem desligada.
+
+1. Em **Canais**, clique em **Configurações** na linha do canal e abra a aba **Configuração**.
+2. Em **Conexão do WhatsApp Web**, ligue **Rejeitar ligações**.
+3. Se quiser responder quem ligou, escreva o texto em **Mensagem para quem ligou (opcional)** e clique em **Salvar mensagem**.
+
+- A mensagem aparece na conversa do contato. Se não houver conversa aberta, o ChatClean cria uma.
+- Sem mensagem, a ligação é só recusada.
+- Ligações de grupo são recusadas, mas nada é escrito no grupo.
+- Contatos bloqueados não recebem a mensagem.
+
+<Warning>
+  Com a opção ligada, as ligações também são recusadas no celular do número.
+</Warning>
+
+## Importar contatos
+
+Com o número conectado, você pode trazer para os [Contatos](/atendimento/contatos) quem já conversou com ele. Na aba **Configuração** do canal, clique em **Importar contatos**.
+
+A importação leva alguns minutos e você pode sair da tela. No fim, a mesma tela mostra quantos contatos novos entraram.
+
+- Quem já está nos Contatos não é duplicado e continua com o nome que tem no ChatClean.
+- Grupos e contatos com o número oculto ficam de fora.
+- A importação não cria conversas.
+
+<Note>
+  Entram as pessoas das conversas que o WhatsApp entregou a esta conexão. Quem só conversou com o número muito antes de ele ser conectado pode não aparecer.
+</Note>
 
 ## Status da conexão
 
