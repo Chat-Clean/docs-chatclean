@@ -1,10 +1,10 @@
 ---
 title: "Assistente de IA"
-description: "Crie um assistente que responde os clientes com as perguntas frequentes da sua empresa e passa a conversa para a equipe quando precisa."
+description: "Crie um assistente que responde os clientes com as perguntas frequentes da sua empresa, gere FAQs a partir do seu site e de PDFs e passe a conversa para a equipe quando precisar."
 icon: "sparkles"
 ---
 
-O assistente de IA faz o primeiro atendimento nos canais que você escolher. Ele responde com base nas FAQs que você cadastra e transfere a conversa para a equipe quando não sabe a resposta.
+O assistente de IA faz o primeiro atendimento nos canais que você escolher. Ele responde com base nas FAQs que você cadastra ou gera a partir do seu site e de PDFs, e transfere a conversa para a equipe quando não sabe a resposta.
 
 <Info>
   O menu **IA** só aparece quando a equipe ChatClean libera o recurso para a sua conta. Para pedir, fale com o [suporte](/support). Só administradores criam e configuram assistentes. Em algumas telas, a IA aparece com o nome **Captain**.
@@ -17,7 +17,7 @@ O assistente de IA faz o primeiro atendimento nos canais que você escolher. Ele
     Abra o menu **IA** e clique em **Criar um novo assistente**. Preencha **Nome**, **Descrição** e **Nome do Produto**. Para criar mais de um, abra a lista de assistentes no topo da tela e clique em **Criar Assistente**.
   </Step>
   <Step title="Cadastre as FAQs">
-    Em **IA → FAQs**, clique em **Criar nova FAQ** e escreva a pergunta e a resposta. Repita para cada dúvida comum dos clientes.
+    Em **IA → FAQs**, clique em **Criar nova FAQ** e escreva a pergunta e a resposta. Repita para cada dúvida comum dos clientes. Para partir do que a empresa já tem escrito, use os [Documentos](#documentos).
   </Step>
   <Step title="Ajuste as respostas">
     Em **IA → Configurações**, escreva a **Mensagem de transferência**, as **Diretrizes de resposta** e as **Proteções**.
@@ -41,6 +41,32 @@ As FAQs são o que o assistente sabe sobre a sua empresa. Ele usa só as aprovad
 - Escreva a pergunta do jeito que o cliente faz.
 - Trate um assunto por FAQ, com a resposta completa.
 - Atualize a FAQ quando um preço, prazo ou horário mudar.
+
+Quando as FAQs não cabem todas em uma resposta, o assistente usa as mais próximas da pergunta do cliente.
+
+## Documentos
+
+Em **IA → Documentos**, o assistente lê uma página do seu site ou um PDF e escreve FAQs a partir do conteúdo. Só administradores adicionam, atualizam e excluem documentos.
+
+<Steps>
+  <Step title="Adicione o documento">
+    Clique em **Criar um novo documento** e escolha o tipo: **URL**, com o endereço completo da página, ou **Arquivo PDF**, de até 10 MB.
+  </Step>
+  <Step title="Espere a leitura">
+    O documento mostra **atualizando...** e depois a data da última atualização e o número de FAQs geradas, no máximo 30 por documento.
+  </Step>
+  <Step title="Aprove as FAQs">
+    Abra **IA → FAQs**, revise as FAQs pendentes e clique em **Aprovar** nas que estão certas. Edite ou exclua as outras. O assistente só usa as aprovadas.
+  </Step>
+</Steps>
+
+- **Páginas do site:** ao adicionar uma página, o assistente também procura outras no `sitemap.xml` do mesmo site e adiciona até 20, cada uma como um documento.
+- **Atualização:** as páginas são lidas de novo a cada 7 dias. As FAQs pendentes só são refeitas quando o texto da página muda, e as aprovadas ou editadas por você ficam como estão. Para não esperar, use **Atualizar agora** no menu do documento.
+- **PDF:** não é atualizado. Para trocar o conteúdo, exclua o documento e adicione o arquivo novo.
+- **Texto do Playground:** em **IA → Playground**, um conhecimento temporário vira documento com **Adicionar documento permanentemente**.
+- **Exclusão:** excluir um documento apaga também as FAQs geradas por ele, inclusive as aprovadas.
+
+Se a leitura falhar, o documento mostra o motivo e a opção **Tentar atualizar novamente**. Páginas que só carregam o texto por JavaScript aparecem como vazias, e páginas que pedem login não são lidas. Nesses casos, use um PDF ou cadastre as FAQs.
 
 ## Configurações
 
@@ -71,4 +97,4 @@ Para entender áudios, a conta precisa da [transcrição de áudio](/configuraco
 
 ## Custo
 
-O assistente usa o [limite mensal de IA](/vendas/ia-do-pipeline#limite-mensal-de-ia) da conta, definido pela equipe ChatClean. Sem limite, as conversas vão direto para a equipe.
+O assistente e a leitura dos documentos usam o [limite mensal de IA](/vendas/ia-do-pipeline#limite-mensal-de-ia) da conta, definido pela equipe ChatClean. Sem limite, as conversas vão direto para a equipe e os documentos não geram FAQs.
