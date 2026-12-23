@@ -32,8 +32,10 @@
             "pages": [
               "atendimento/conversas",
               "atendimento/responder",
+              "atendimento/consulta-de-atendimentos",
               "atendimento/ao-vivo",
               "atendimento/mensagens-agendadas",
+              "atendimento/chat-interno",
               "atendimento/notificacoes",
               "atendimento/contatos"
             ]

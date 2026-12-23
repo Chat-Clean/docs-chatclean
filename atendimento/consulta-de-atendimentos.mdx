@@ -1,0 +1,68 @@
+---
+title: "Consulta de atendimentos"
+description: "Encontre atendimentos por período, contato, canal, atendente, motivo de fechamento e outros filtros, e exporte para o Excel ou imprima."
+icon: "magnifying-glass-chart"
+---
+
+**Consulta de atendimentos** lista os atendimentos da conta, abertos e fechados, com filtros combinados. Use para achar um atendimento antigo, conferir os fechamentos de um dia ou gerar uma planilha. Abra pelo menu lateral, em **Atendimentos → Consulta de atendimentos**.
+
+<Note>
+  A consulta só aparece para administradores. Ela mostra os atendimentos que você pode ver: veja [Quem vê as conversas](/configuracoes/departamentos#quem-vê-as-conversas).
+</Note>
+
+## Fazer uma consulta
+
+<Steps>
+  <Step title="Escolha os filtros">
+    A tela abre com os atendimentos de ontem e de hoje. Mude o período em **De** e **Até** e preencha os outros filtros que precisar.
+  </Step>
+  <Step title="Clique em Gerar">
+    A tabela só muda depois de **Gerar**. O total encontrado aparece abaixo do título.
+  </Step>
+  <Step title="Abra o atendimento">
+    Clique no número do atendimento para abrir a conversa em outra aba.
+  </Step>
+</Steps>
+
+**Limpar filtros** tira todos os filtros, inclusive o período, e mostra todos os atendimentos. **Ocultar filtros** dá mais espaço para a tabela.
+
+## Filtros
+
+Os filtros se somam: o atendimento precisa atender a todos. Dentro de um filtro com várias opções marcadas, basta atender a uma.
+
+| Filtro | O que faz |
+| --- | --- |
+| **Período por** | Define se **De** e **Até** valem para a **Data de abertura** ou para a **Data de fechamento**. |
+| **Nome** | Parte do nome do contato. |
+| **Contato (telefone, e-mail ou identificador)** | Parte do telefone, do e-mail ou do identificador do contato. |
+| **Número do atendimento** | O número exato, sem **#**. |
+| **Status** | **Ativo** (aberto, com atendente), **Pendente** (aberto, sem atendente), **Adiado** ou **Fechado**. |
+| **Tipos de canais** e **Canal** | O tipo, como WhatsApp ou Instagram, ou um canal específico. |
+| **Atendentes** e **Departamentos** | Com quem o atendimento está. |
+| **Etiquetas** | As etiquetas da conversa. |
+| **Motivos de fechamento** | O [motivo](/configuracoes/motivos-de-fechamento) do último fechamento. |
+| **Origem do lead** | A origem da oportunidade ligada ao atendimento. |
+| **Nota da pesquisa** | A nota que o cliente deu na pesquisa de satisfação, de 1 a 5. |
+| **Ação do atendimento** | **Receptivo**, quando o cliente escreveu primeiro, ou **Ativo**, quando a empresa escreveu primeiro. |
+| **Tipo** | **Contato** ou **Grupo** do WhatsApp. |
+| **Campo personalizado do contato** | Escolha um [atributo do contato](/configuracoes/atributos-personalizados) e digite parte do valor em **Valor do campo**. |
+
+## A tabela
+
+Cada linha é um atendimento, do mais novo para o mais antigo, com 25 por página. As colunas mostram número, status, tipo, nome, contato, valor da venda, canal, ação, atendente, nota, departamento, origem do lead, etiquetas, datas de abertura e de fechamento, motivo do fechamento e a primeira mensagem.
+
+Se o atendimento foi fechado mais de uma vez, a data, o motivo e o valor da venda são os do último fechamento.
+
+## Exportar para o Excel
+
+Clique em **Excel** para baixar uma planilha com todos os atendimentos encontrados, não só os da página. O arquivo é um CSV que abre no Excel, com as mesmas colunas da tabela.
+
+A planilha aceita até 10.000 atendimentos. Acima disso, refine os filtros, por exemplo com um período menor.
+
+<Warning>
+  A planilha tem nome, telefone e e-mail dos clientes. Guarde e compartilhe com cuidado.
+</Warning>
+
+## Imprimir
+
+Clique em **Imprimir** para abrir a lista em outra aba, pronta para a impressora ou para salvar em PDF. A impressão mostra até 1.000 atendimentos, começando pelos mais novos.
