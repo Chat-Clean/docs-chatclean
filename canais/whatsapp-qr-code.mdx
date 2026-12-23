@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp por QR Code"
-description: "Conecte um número de WhatsApp lendo um QR Code, como no WhatsApp Web, e saiba o que muda em relação à API oficial."
+description: "Conecte um número de WhatsApp lendo um QR Code, como no WhatsApp Web, receba as mensagens dos grupos e saiba o que muda em relação à API oficial."
 icon: "qrcode"
 ---
 
@@ -17,6 +17,7 @@ O **WhatsApp Web (QR Code)** liga ao ChatClean um número que já funciona no ce
 | Conexão | Cadastro na Meta, com portfólio empresarial | Leitura do código com o celular |
 | Janela de 24 horas | Fora dela, só modelo aprovado | Não se aplica |
 | [Modelos](/configuracoes/modelos-whatsapp) e [campanhas](/campanhas/visao-geral) | Sim | Não |
+| [Grupos do WhatsApp](#grupos) | Não | Sim |
 | Risco de banimento por usar conexão não oficial | Não | Sim |
 | Ícone no ChatClean | Balão com engrenagem | Símbolo do WhatsApp |
 
@@ -50,11 +51,30 @@ As conversas antigas chegam resolvidas, menos as que terminam com uma mensagem d
 
 ## Como funciona no dia a dia
 
-- Entram só conversas diretas. Mensagens de grupos não aparecem no ChatClean.
+- Entram as conversas diretas. Os grupos entram quando você liga **Processar eventos de grupos**. Veja [Grupos](#grupos).
 - O que você envia pelo celular também aparece na conversa.
 - Você recebe texto, imagem, figurinha, áudio, vídeo, documento, localização e contato.
 - Se um arquivo não vier com a mensagem, a conversa mostra **Arquivo não baixado**. Clique em **Baixar de novo**.
 - Cada arquivo enviado vira uma mensagem separada.
+
+## Grupos
+
+O canal vem com os grupos desligados. Para receber as mensagens deles:
+
+1. Em **Canais**, clique em **Configurações** na linha do canal e abra a aba **Configuração**.
+2. Em **Conexão do WhatsApp Web**, ligue **Processar eventos de grupos**. A opção também aparece na tela final da criação do canal.
+
+A partir daí, cada grupo que recebe uma mensagem vira uma conversa na aba **Grupos** da [lista de conversas](/atendimento/conversas#grupos-do-whatsapp).
+
+- A conversa tem o nome do grupo, e cada mensagem mostra quem escreveu.
+- O que você responde pelo ChatClean vai para o grupo todo.
+- Quem participa do grupo não vira contato no ChatClean.
+- Robôs, fluxos e mensagens automáticas não respondem em grupos, e a pesquisa de satisfação não é enviada neles.
+- Se você desligar a opção, as conversas dos grupos continuam na lista, mas não recebem mensagens novas.
+
+<Warning>
+  Se dois números seus estão no mesmo grupo, ligue a opção em apenas um deles. Com os dois ligados, cada mensagem do grupo aparece duas vezes.
+</Warning>
 
 ## Status da conexão
 

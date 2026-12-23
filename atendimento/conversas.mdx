@@ -1,6 +1,6 @@
 ---
 title: "Conversas"
-description: "A lista de conversas: abas, cartões, busca, filtros, pastas, ações em várias conversas e a criação de um atendimento."
+description: "A lista de conversas: abas, grupos do WhatsApp, conversas resolvidas e adiadas, cartões, busca, filtros, pastas, ações em várias conversas e a criação de um atendimento."
 icon: "comments"
 ---
 
@@ -26,10 +26,8 @@ As abas dividem a lista pelo status e por quem cuida da conversa. Cada aba mostr
 | **Meus** | Conversas abertas atribuídas a você. |
 | **Pendentes** | Conversas abertas sem atendente (a fila). O número fica em destaque quando há alguém esperando. |
 | **Com a IA** | Conversas sendo atendidas pelo robô ou pela IA. |
-| **Resolvidos** | As suas conversas fechadas. |
-| **Mais** | Abre as outras visões, descritas abaixo. |
-
-**Resolvidos** e **Adiadas** mostram só as conversas atribuídas a você, mesmo para administradores.
+| **Grupos** | Grupos do WhatsApp abertos, com ou sem atendente. Veja [Grupos do WhatsApp](#grupos-do-whatsapp). |
+| **Mais** | Abre as outras visões, como **Resolvidos** e **Adiadas**. Veja [Mais](#mais). |
 
 A lista carrega mais conversas conforme você rola, até avisar que todas as conversas foram carregadas.
 
@@ -40,13 +38,30 @@ O menu **Mais** abre:
 | Item | O que faz |
 | --- | --- |
 | **Adiadas** | As suas conversas adiadas. |
-| **Todos** | Mostra todas as conversas abertas, de qualquer usuário ou sem usuário. |
+| **Resolvidos** | As suas conversas fechadas. |
+| **Todos** | Mostra todas as conversas abertas, de qualquer usuário ou sem usuário, menos os grupos do WhatsApp. |
 | **Menções** | Conversas em que alguém mencionou você numa nota interna. |
 | **Participantes** | Conversas em que você é participante. |
 | **Não atendidas** | Conversas que ainda não tiveram a primeira resposta ou em que o contato está esperando resposta. |
 | **Alternar layout da lista** | Alterna entre a lista estreita, ao lado da conversa, e a lista expandida, que ocupa a largura da tela. |
 
-Quando uma dessas visões está ativa, a aba **Mais** fica destacada. Para voltar, clique em outra aba.
+**Adiadas** e **Resolvidos** mostram a quantidade ao lado do nome e só as conversas atribuídas a você, mesmo para administradores.
+
+Quando uma dessas visões está ativa, a aba **Mais** fica destacada. Com **Adiadas** ou **Resolvidos** abertos, ela mostra o nome da visão. Para voltar, clique em outra aba.
+
+## Grupos do WhatsApp
+
+A aba **Grupos** reúne os grupos do WhatsApp dos canais por QR Code. Cada grupo é uma conversa, e cada mensagem mostra quem escreveu.
+
+- Os grupos só aparecem nesta aba, mesmo sem atendente. Eles não entram em **Meus**, **Pendentes** ou **Todos**, nem na contagem dessas abas.
+- O número da aba é a quantidade de grupos abertos.
+- Para ver os grupos resolvidos ou adiados, clique no botão de ordenação (**Ordenar conversas**) com a aba **Grupos** aberta e mude o **Status**.
+- Para achar um grupo pelo nome, abra a aba **Grupos** e use o campo de busca.
+- Com um [filtro](#filtrar) aplicado ou dentro de uma pasta, grupos e conversas individuais aparecem juntos.
+
+Quem vê cada grupo segue a mesma regra das outras conversas. Veja [Quem vê as conversas](/configuracoes/departamentos#quem-vê-as-conversas).
+
+Se a aba está vazia, confira se o canal está com **Processar eventos de grupos** ligado. Veja [Grupos no canal por QR Code](/canais/whatsapp-qr-code#grupos).
 
 ## O cartão da conversa
 
@@ -107,6 +122,8 @@ O botão de ordenação (**Ordenar conversas**), ao lado do funil, muda a ordem 
 - **Resposta pendente: Longas primeiro** e **Resposta pendente: Curtas primeiro**
 
 A ordem escolhida fica salva para as próximas vezes.
+
+Na aba **Grupos**, o mesmo botão mostra também o **Status**: **Abertas** (padrão), **Resolvidas**, **Pendentes**, **Adiadas** ou **Todas**.
 
 ## Selecionar várias conversas
 
