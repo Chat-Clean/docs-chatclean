@@ -1,10 +1,10 @@
 ---
 title: "Departamentos"
-description: "Agrupe usuários por área, como Vendas ou Suporte, atribua conversas ao departamento e deixe o ChatClean distribuir entre os membros."
+description: "Agrupe usuários por área, como Vendas ou Suporte, defina quem vê cada conversa e deixe o ChatClean distribuir entre os membros."
 icon: "people-group"
 ---
 
-Um departamento reúne usuários com a mesma responsabilidade, como Vendas ou Suporte. Você atribui uma conversa ao departamento e todos os membros acompanham. Um usuário pode estar em vários departamentos.
+Um departamento reúne usuários com a mesma responsabilidade, como Vendas ou Suporte. Você atribui uma conversa ao departamento, e só os membros dele acompanham. Um usuário pode estar em vários departamentos.
 
 Os departamentos ficam em **Configurações → Departamentos**. Só administradores acessam essa tela.
 
@@ -24,6 +24,31 @@ Os departamentos ficam em **Configurações → Departamentos**. Só administrad
     Clique em **Finalizar**.
   </Step>
 </Steps>
+
+## Quem vê as conversas
+
+O departamento limita quem vê cada conversa. A regra vale também para administradores.
+
+| Conversa | Quem vê |
+| --- | --- |
+| Com departamento | Os membros do departamento. |
+| Atribuída a você, ou em que você participa | Você, em qualquer departamento. |
+| Sem departamento, com um usuário atribuído | O usuário atribuído e os participantes. |
+| Sem departamento e sem usuário atribuído | Os membros do canal e os administradores. |
+
+Quem tem a função **Usuário** precisa também ser membro do canal da conversa.
+
+A regra vale para a lista, a busca, o [Ao vivo](/atendimento/ao-vivo), as notificações, o link da conversa e o aplicativo. Quando a conversa muda de departamento ou de usuário, ela sai da tela de quem deixou de ter acesso.
+
+<Tip>
+  Para um administrador ver todas as conversas, inclua essa pessoa em todos os departamentos. Se ela não for membro dos canais, não entra na distribuição automática.
+</Tip>
+
+<Warning>
+  Num departamento sem membros, só o usuário atribuído e os participantes veem as conversas.
+</Warning>
+
+Os [relatórios](/relatorios/atendimento) continuam somando a conta inteira para administradores.
 
 ## Atribuição dentro do departamento
 
