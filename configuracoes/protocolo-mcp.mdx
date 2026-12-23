@@ -40,7 +40,7 @@ O assistente precisa de um token MCP para acessar a conta.
 </Steps>
 
 <Warning>
-  O token pertence à empresa, não a quem o gerou. Ele continua funcionando mesmo se esse usuário for removido da conta. Revogue o token quando não precisar mais dele.
+  O token vale enquanto quem o gerou for administrador da conta. Se essa pessoa sair da conta ou mudar para a função **Usuário**, o token para de funcionar. Revogue o token quando não precisar mais dele.
 </Warning>
 
 ## Conectar o assistente
@@ -129,6 +129,10 @@ O assistente tem 12 ferramentas, todas de leitura:
 | `list_opportunities` | Negócios com valor, etapa, responsável e motivo de ganho ou perda. Pode trazer também as últimas mensagens com o contato. |
 | `get_opportunity_details` | Os detalhes de um negócio. |
 
+O assistente lê só as conversas que a pessoa que gerou o token pode abrir: as dos [departamentos](/configuracoes/departamentos#quem-vê-as-conversas) dela, as atribuídas a ela ou em que participa, e as que estão sem departamento e sem atendente. As métricas e os negócios são da conta inteira.
+
+Para o assistente ler todas as conversas, gere o token com um administrador que esteja em todos os departamentos.
+
 Sem uma data informada, o período padrão é o dos últimos 30 dias. As datas seguem o fuso horário da conta.
 
 <Note>
@@ -137,7 +141,7 @@ Sem uma data informada, o período padrão é o dos últimos 30 dias. As datas s
 
 ## Tokens
 
-A tabela em **Tokens** mostra, para cada token: **Status**, **Gerado por**, **Gerado em**, **Último uso** e **Expira em**. O status pode ser **Ativo**, **Expirado** ou **Revogado**. Ative **Mostrar revogados** para ver também os tokens revogados.
+A tabela em **Tokens** mostra, para cada token: **Status**, **Gerado por**, **Gerado em**, **Último uso** e **Expira em**. O status pode ser **Ativo**, **Expirado** ou **Revogado**. Um token também aparece como **Revogado** quando quem o gerou deixa de ser administrador. Ative **Mostrar revogados** para ver também os tokens revogados.
 
 Para cortar o acesso, clique em **Revogar token** e confirme em **Revogar**. Os assistentes que usam aquele token perdem o acesso na hora, inclusive os conectados pela página de autorização. A revogação não pode ser desfeita.
 
