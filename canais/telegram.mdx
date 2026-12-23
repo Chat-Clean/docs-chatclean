@@ -41,6 +41,31 @@ O canal Telegram liga um bot do Telegram ao ChatClean. Quem escreve para o bot v
   </Step>
 </Steps>
 
+## Trocar o token do bot
+
+Troque o token quando ele vazar ou quando alguém que tinha acesso sair da equipe. O canal continua o mesmo: as conversas, os atendentes e o fluxo não mudam. Só administradores podem trocar.
+
+<Steps>
+  <Step title="Abra o campo no ChatClean">
+    Em **Canais**, abra o canal do Telegram e vá para a aba **Configuração**. Deixe a tela aberta no campo **Token do robô**.
+  </Step>
+  <Step title="Gere o token novo">
+    No **@BotFather**, envie `/revoke` e escolha o bot. Ele responde com o token novo.
+  </Step>
+  <Step title="Cole e troque">
+    Cole o token novo no campo e clique em **Trocar token**. O ChatClean confere o token com o Telegram e avisa quando o bot já está usando o novo.
+  </Step>
+  <Step title="Teste">
+    Mande uma mensagem para o bot e responda pelo ChatClean.
+  </Step>
+</Steps>
+
+<Warning>
+  O token antigo para de funcionar assim que o BotFather gera o novo. Até você colar o novo no ChatClean, o bot não responde.
+</Warning>
+
+Se o Telegram recusar o token, o ChatClean mantém o que já estava salvo e mostra um aviso. Confira se você copiou o token inteiro, com os números, os dois-pontos e as letras. Por segurança, o token salvo nunca aparece na tela.
+
 ## Responder
 
 No Telegram, quem começa a conversa é o contato: um bot não consegue mandar a primeira mensagem para alguém. Divulgue o link do bot (`https://t.me/` seguido do nome de usuário do bot) para os clientes chegarem até ele.
