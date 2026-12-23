@@ -161,6 +161,9 @@
         },
         {
           "$ref": "#/components/parameters/public_contact_identifier"
+        },
+        {
+          "$ref": "#/components/parameters/public_identifier_hash"
         }
       ],
       "post": {
@@ -249,6 +252,9 @@
           "$ref": "#/components/parameters/public_contact_identifier"
         },
         {
+          "$ref": "#/components/parameters/public_identifier_hash"
+        },
+        {
           "$ref": "#/components/parameters/conversation_id"
         }
       ],
@@ -303,6 +309,9 @@
           "$ref": "#/components/parameters/public_contact_identifier"
         },
         {
+          "$ref": "#/components/parameters/public_identifier_hash"
+        },
+        {
           "$ref": "#/components/parameters/conversation_id"
         }
       ],
@@ -355,6 +364,9 @@
         },
         {
           "$ref": "#/components/parameters/public_contact_identifier"
+        },
+        {
+          "$ref": "#/components/parameters/public_identifier_hash"
         },
         {
           "$ref": "#/components/parameters/conversation_id"
@@ -436,6 +448,9 @@
           "$ref": "#/components/parameters/public_contact_identifier"
         },
         {
+          "$ref": "#/components/parameters/public_identifier_hash"
+        },
+        {
           "$ref": "#/components/parameters/conversation_id"
         }
       ],
@@ -481,6 +496,9 @@
         },
         {
           "$ref": "#/components/parameters/public_contact_identifier"
+        },
+        {
+          "$ref": "#/components/parameters/public_identifier_hash"
         },
         {
           "$ref": "#/components/parameters/conversation_id"
@@ -570,6 +588,9 @@
         },
         {
           "$ref": "#/components/parameters/public_contact_identifier"
+        },
+        {
+          "$ref": "#/components/parameters/public_identifier_hash"
         },
         {
           "$ref": "#/components/parameters/conversation_id"
@@ -1056,7 +1077,7 @@
         ],
         "operationId": "add-new-agent-to-account",
         "summary": "Add a New Agent",
-        "description": "Add a new Agent to Account",
+        "description": "Add a new Agent to Account. A person who already uses the system in another account receives an invitation by email and only joins this account after accepting it.",
         "security": [
           {
             "userBearerAuth": []
@@ -1082,6 +1103,22 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/agent"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "The person already uses the system. An invitation was sent by email and the agent is created after they accept it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invitation_sent": {
+                      "type": "boolean",
+                      "description": "Always true"
+                    }
+                  }
                 }
               }
             }
@@ -16734,6 +16771,15 @@
         "required": true,
         "description": "The slug of the portal. The numeric portal ID is not accepted.",
         "example": "handbook"
+      },
+      "public_identifier_hash": {
+        "in": "query",
+        "name": "identifier_hash",
+        "schema": {
+          "type": "string"
+        },
+        "required": false,
+        "description": "HMAC-SHA256 of the contact identifier, signed with the inbox HMAC token. Required when the inbox enforces identity validation."
       }
     },
     "securitySchemes": {
