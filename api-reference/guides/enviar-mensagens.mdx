@@ -1,6 +1,6 @@
 ---
 title: "Enviar mensagens"
-description: "Crie um contato, abra uma conversa num canal e envie mensagens pela API, inclusive modelos aprovados do WhatsApp."
+description: "Crie um contato, abra uma conversa num canal e envie mensagens pela API, inclusive modelos (templates) do WhatsApp com variáveis, mídia e botões."
 icon: "paper-plane"
 ---
 
@@ -73,14 +73,71 @@ No WhatsApp, a empresa só envia texto livre até 24 horas depois da última men
       "name": "pedido_pronto",
       "category": "UTILITY",
       "language": "pt_BR",
-      "processed_params": { "1": "Maria", "2": "1020" }
+      "processed_params": {
+        "body": { "1": "Maria", "2": "1020" }
+      }
     }
   }
 }
 ```
 
-`processed_params` preenche as variáveis do modelo, na ordem em que aparecem (`{{1}}`, `{{2}}`…). A Meta cobra cada modelo enviado conforme a categoria: no Brasil, R$ 0,33 por mensagem de Marketing e R$ 0,04 por mensagem de Utilidade.
+`processed_params` preenche o modelo por partes: `header` (cabeçalho), `body` (corpo) e `buttons` (botões). Em `body`, cada chave é o número da variável (`{{1}}`, `{{2}}`…). Se o modelo usa variáveis com nome, use o nome como chave. Se ele não tem variáveis, não envie `processed_params`.
+
+Se a conversa já existe, envie o modelo em `POST /api/v1/accounts/3/conversations/1234/messages`, com `content` e `template_params` direto no corpo, sem o `message` em volta.
+
+A Meta cobra cada modelo enviado conforme a categoria: no Brasil, R$ 0,33 por mensagem de Marketing e R$ 0,04 por mensagem de Utilidade.
 
 <Note>
   A conversa nova por API funciona nos canais de chat do site, SMS, API, e-mail e WhatsApp. No Instagram e no Facebook, a conversa só começa quando o cliente escreve primeiro.
 </Note>
+
+### Cabeçalho com mídia ou texto
+
+Se o cabeçalho do modelo é uma imagem, um vídeo ou um documento, informe o endereço do arquivo em `header`:
+
+```json
+"processed_params": {
+  "header": {
+    "media_url": "https://exemplo.com/arquivos/boleto-1020.pdf",
+    "media_type": "document",
+    "media_name": "boleto-1020.pdf"
+  },
+  "body": { "1": "Maria" }
+}
+```
+
+| Campo | O que informar |
+| --- | --- |
+| `media_url` | Endereço público do arquivo, com `http` ou `https` e até 2.000 caracteres. |
+| `media_type` | `image`, `video` ou `document`, igual ao tipo do cabeçalho no modelo. |
+| `media_name` | Nome do arquivo que o cliente vê. Opcional, só para `document`. |
+
+Se o cabeçalho é um texto com variável, preencha como no corpo: `"header": { "1": "1020" }`.
+
+### Botões
+
+Preencha `buttons` quando o modelo tem um botão com link variável ou de copiar código. A lista segue a ordem dos botões no modelo:
+
+```json
+"processed_params": {
+  "body": { "1": "Maria" },
+  "buttons": [
+    { "type": "quick_reply" },
+    { "type": "url", "parameter": "1020" }
+  ]
+}
+```
+
+- **Link variável** (`url`): em `parameter`, envie só a parte que muda. Se o link do modelo é `https://exemplo.com/pedidos/{{1}}`, envie `1020`.
+- **Copiar código** (`copy_code`): em `parameter`, envie o código, com até 15 caracteres. Exemplo: `{ "type": "copy_code", "parameter": "NATAL10" }`.
+- **Botão sem variável**: se ele vem antes de um botão que você precisa preencher, inclua só o `type`, como o `quick_reply` do exemplo. Assim cada valor vai para o botão certo.
+
+### Se o modelo não chegar
+
+O envio acontece depois da resposta da API, então uma resposta de sucesso não confirma a entrega. Consulte a mensagem em `GET /api/v1/accounts/3/conversations/1234/messages`: quando o envio falha, o `status` fica `failed` e o motivo aparece em `content_attributes.external_error`.
+
+Confira também:
+
+- O modelo está aprovado e [sincronizado](/configuracoes/modelos-whatsapp#sincronizar) no canal. Sem isso, as variáveis não são enviadas.
+- `name` e `language` estão iguais aos do modelo aprovado.
+- O canal usa a API oficial do WhatsApp. O canal por [QR Code](/canais/whatsapp-qr-code) não envia modelos.
