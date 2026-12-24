@@ -4,7 +4,7 @@
 - Idioma único: português do Brasil. Rótulos de tela em **negrito**, exatamente como aparecem no app (fonte: `app/javascript/dashboard/i18n/locale/pt_BR/*.json` do repositório do sistema, branch `main`).
 - O código do sistema (repositório `dev-chatclean/chatclean_sistem`, branch `main`, que é o que roda em produção) é a fonte da verdade. Toda afirmação sobre comportamento precisa bater com ele. O que não estiver na `main` não entra.
 - A produção roda sem a pasta `enterprise/`. Não documente telas que só existem nela: SLA, Auditoria, Funções personalizadas, Cobrança, Chamadas de voz, Fluxo de conversa, Atribuição de agentes e Monitores.
-- O Captain foi refeito em parte fora da pasta `enterprise/`: assistente com FAQs, documentos (sites e PDFs), Playground, canais, mensagem de transferência, diretrizes, proteções e Copilot. Só isso entra. Cenários, ferramentas, público, horário e inatividade do assistente aparecem no código, mas não funcionam em produção.
+- O Captain foi refeito em parte fora da pasta `enterprise/`: assistente com FAQs, documentos (sites e PDFs), Playground, canais, mensagem de transferência, diretrizes, proteções, cenários, ferramentas personalizadas, servidores MCP e Copilot. Só isso entra. O catálogo de ferramentas prontas, público, horário e inatividade do assistente aparecem no código, mas não funcionam em produção.
 - Na tela, `agents` são **Usuários** e `teams` são **Departamentos**. Não use "agente" nem "time" para eles.
 - O nome do fornecedor da conexão do WhatsApp por QR Code não entra na documentação.
 - O ChatClean é só SaaS: não há self-hosting nem instruções de instalação.

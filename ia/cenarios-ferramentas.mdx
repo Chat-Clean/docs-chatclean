@@ -1,0 +1,120 @@
+---
+title: "Cenários e ferramentas da IA"
+description: "Ensine o assistente a agir em cada situação: anotar, etiquetar, transferir, consultar os seus sistemas e usar servidores MCP."
+icon: "wrench"
+---
+
+Os cenários dizem ao [assistente de IA](/ia/assistente) o que fazer em cada situação. As ferramentas são as ações que ele pode executar, como escrever uma nota interna ou consultar um pedido no seu sistema.
+
+<Info>
+  Só administradores criam e alteram cenários, ferramentas e servidores MCP. Cada assistente tem os seus.
+</Info>
+
+## Cenários
+
+<Steps>
+  <Step title="Crie o cenário">
+    Em **IA → Cenários**, clique em **Adicionar um cenário**. Para partir de um modelo, use **Adicionar este** no cenário de exemplo.
+  </Step>
+  <Step title="Diga quando usar">
+    Preencha o **Título** e, na **Descrição**, a situação em que ele vale. Exemplo: "O cliente quer comprar ou pede um orçamento".
+  </Step>
+  <Step title="Escreva o que fazer">
+    Em **Como lidar**, escreva os passos. Digite **@** para escolher uma ferramenta da lista.
+  </Step>
+  <Step title="Teste">
+    Clique em **Criar** e converse com o assistente em **IA → Playground**. A aba **Cenários** do Playground escolhe quais entram no teste e aceita cenários temporários.
+  </Step>
+</Steps>
+
+O assistente segue os cenários ativados antes de procurar a resposta nas FAQs. Para parar de usar um cenário sem perder o texto, desative-o.
+
+### Ações na conversa
+
+O assistente só faz estas ações quando um cenário ativado as cita com **@**:
+
+| Ferramenta | O que faz |
+| --- | --- |
+| **Transferir para uma pessoa** | Passa a conversa para o departamento padrão do canal. Para usar outro, escreva o nome do departamento no cenário. |
+| **Ver dados do contato** | Lê os dados do contato salvos no CRM. |
+| **Ver conversas anteriores** | Lê as últimas conversas do contato. |
+| **Adicionar etiqueta** | Coloca na conversa uma etiqueta que já existe na conta. |
+| **Escrever nota interna** | Escreve na conversa uma nota que só a equipe vê. |
+| **Escrever nota no contato** | Guarda uma nota no cadastro do contato. |
+| **Mudar prioridade** | Muda a prioridade da conversa. |
+| **Resolver conversa** | Encerra a conversa depois da resposta. |
+
+A transferência também acontece sem cenário, quando o assistente não sabe a resposta ou o cliente pede uma pessoa.
+
+## Ferramentas personalizadas
+
+Uma ferramenta personalizada chama a API de um sistema seu, como o de pedidos ou o de agenda. O assistente a usa em qualquer conversa em que ela ajude, mesmo sem um cenário.
+
+<Steps>
+  <Step title="Crie a ferramenta">
+    Em **IA → Ferramentas e MCP**, clique em **Criar ferramenta**. Preencha **Nome da Ferramenta** e **Descrição**. O assistente lê a descrição para saber quando usar a ferramenta.
+  </Step>
+  <Step title="Informe o endereço">
+    Escolha o **Método** e preencha a **URL do endpoint**. Para enviar um dado da conversa, ponha o nome dele entre chaves duplas, como em `https://api.minhaloja.com.br/pedidos/{{ numero }}`.
+  </Step>
+  <Step title="Cadastre os parâmetros">
+    Em **Parâmetros**, clique em **Adicionar Parâmetro** para cada dado usado na URL. Use o mesmo nome, descreva o dado e marque **Obrigatório** se a chamada não funciona sem ele.
+  </Step>
+  <Step title="Configure o acesso">
+    Se a API pede credencial, escolha o **Tipo de Autenticação** e preencha os campos. Em **Cabeçalhos**, acrescente os que a API exigir.
+  </Step>
+  <Step title="Teste">
+    Clique em **Criar** e faça uma pergunta no Playground. O botão **Testar conexão** funciona só para endereços sem dados entre chaves e sem corpo de requisição.
+  </Step>
+</Steps>
+
+- **Limite:** 20 ferramentas por assistente. Com mais de 10, o assistente pode errar a escolha.
+- **Credenciais:** ficam criptografadas e não aparecem de novo na tela. Ao editar, deixe o campo em branco para manter a que está salva.
+- **Endereço:** precisa ser público na internet. Endereços de rede interna são recusados.
+- **Tempo:** a API tem até 15 segundos para responder.
+
+## Servidores MCP
+
+O MCP é um padrão que liga assistentes de IA a outros sistemas. Se o sistema que você usa tem um servidor MCP, conecte-o em vez de criar cada ferramenta.
+
+<Steps>
+  <Step title="Conecte">
+    Em **IA → Ferramentas e MCP → Servidores MCP**, clique em **Conectar servidor** e cole a URL. Ela precisa começar com `https://`.
+  </Step>
+  <Step title="Autorize">
+    Se o servidor pedir, informe o **Token de acesso** ou entre com a sua conta na página que abrir.
+  </Step>
+  <Step title="Escolha as ferramentas">
+    Marque só as que o assistente pode usar.
+  </Step>
+  <Step title="Defina os parâmetros">
+    Para cada dado, escolha **O Captain preenche**, **E-mail verificado** ou **Valor fixo**. Use o valor fixo para o que o cliente não pode mudar.
+  </Step>
+  <Step title="Revise e salve">
+    O assistente começa a usar as ferramentas assim que você salva.
+  </Step>
+</Steps>
+
+Todas as conversas usam a mesma autorização, a da sua empresa. Não libere ferramentas que mostrem dados de um cliente para outro.
+
+Quando o servidor muda uma ferramenta que você já aprovou, ela aparece com **Precisa de revisão** e o assistente para de usá-la. Abra **Gerenciar ferramentas**, compare as versões e clique em **Aprovar alteração** ou **Manter desativada**.
+
+<Note>
+  Esta tela liga outros sistemas ao assistente. Para ligar um assistente de IA externo aos dados da sua conta, veja [Protocolo MCP](/configuracoes/protocolo-mcp).
+</Note>
+
+## Verificação de e-mail
+
+Use em ferramentas que mostram ou alteram dados pessoais, como pedidos e boletos. Ligue **Exigir verificação de e-mail** na ferramenta personalizada, ou **Exigir e-mail verificado antes de executar esta ferramenta** na do servidor MCP.
+
+1. O assistente pede o e-mail do cliente e envia um código de 6 dígitos.
+2. O cliente responde com o código na própria conversa.
+3. A ferramenta é liberada, e a confirmação vale por 1 dia.
+
+O código vale 10 minutos e aceita 5 tentativas. São até 5 envios por hora.
+
+Para a consulta usar só o e-mail confirmado, clique em **Adicionar e-mail verificado** nos parâmetros. O assistente não vê nem muda esse valor.
+
+## No Playground
+
+As ações na conversa são simuladas: nada é anotado, etiquetado nem transferido. As ferramentas personalizadas e os servidores MCP chamam o sistema de verdade, então cuidado ao testar as que alteram dados.

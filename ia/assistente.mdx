@@ -23,7 +23,7 @@ O assistente de IA faz o primeiro atendimento nos canais que você escolher. Ele
     Em **IA → Configurações**, escreva a **Mensagem de transferência**, as **Diretrizes de resposta** e as **Proteções**.
   </Step>
   <Step title="Teste">
-    Em **IA → Playground**, converse com o assistente como se fosse um cliente. Os testes não chegam a ninguém, mas usam o limite mensal de IA.
+    Em **IA → Playground**, converse com o assistente como se fosse um cliente. Os testes não chegam a ninguém, mas usam o limite mensal de IA e chamam de verdade as [ferramentas personalizadas e os servidores MCP](/ia/cenarios-ferramentas#no-playground).
   </Step>
   <Step title="Conecte um canal">
     Em **IA → Canais**, clique em **Conectar um novo canal** e escolha o canal. Cada canal tem no máximo um assistente.
@@ -43,6 +43,8 @@ As FAQs são o que o assistente sabe sobre a sua empresa. Ele usa só as aprovad
 - Atualize a FAQ quando um preço, prazo ou horário mudar.
 
 Quando as FAQs não cabem todas em uma resposta, o assistente usa as mais próximas da pergunta do cliente.
+
+Para o assistente também agir, como anotar, etiquetar ou consultar um sistema seu, use [Cenários e ferramentas](/ia/cenarios-ferramentas).
 
 ## Documentos
 
@@ -83,13 +85,14 @@ As conversas novas do canal começam com o status pendente e ficam na aba **Com 
 
 Ele transfere para a equipe quando:
 
-- não encontra a resposta nas FAQs;
+- não encontra a resposta nas FAQs nem nas [ferramentas](/ia/cenarios-ferramentas);
+- um cenário manda transferir;
 - o cliente pede para falar com uma pessoa;
 - chega um tipo de mensagem que o canal não consegue entregar;
 - a conta está sem limite de IA, ou o limite do mês acabou;
 - acontece um erro na resposta.
 
-Na transferência, o cliente recebe a **Mensagem de transferência**, e a conversa abre no **Departamento padrão** do canal, se houver um. Veja [Fluxo de atendimento](/canais/visao-geral#fluxo-de-atendimento).
+Na transferência, o cliente recebe a **Mensagem de transferência**, e a conversa abre no departamento que o cenário indicar ou, sem indicação, no **Departamento padrão** do canal, se houver um. Veja [Fluxo de atendimento](/canais/visao-geral#fluxo-de-atendimento).
 
 Quando alguém da equipe responde, pelo ChatClean ou pelo celular, a conversa abre e o assistente para. Para assumir antes, clique em **Aceitar** no topo da conversa.
 

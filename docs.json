@@ -72,6 +72,7 @@
             "group": "IA",
             "pages": [
               "ia/assistente",
+              "ia/cenarios-ferramentas",
               "ia/copilot"
             ]
           },
