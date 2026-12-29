@@ -45,6 +45,20 @@ O seu sistema registra as mensagens dos clientes de uma destas formas:
 
 Veja [Introdução à API](/api-reference/introduction) e [Enviar mensagens](/api-reference/guides/enviar-mensagens).
 
+### Dados do contato na API do cliente
+
+Quando o contato passou por uma mesclagem ou recebeu dados de uma importação, a API do cliente só mostra e altera os dados dele se a identidade foi comprovada com o `identifier_hash`. Sem essa prova:
+
+- `name`, `email` e `phone_number` do contato voltam como `null`;
+- o que a chamada enviar para mudar esses dados é ignorado, sem erro;
+- a conversa continua funcionando: dá para ler e enviar mensagens normalmente.
+
+Se o seu app mostra ou atualiza os dados do cliente, envie o `identifier_hash` ou use a API da aplicação, no seu servidor.
+
+<Warning>
+  O `source_id` funciona como uma chave: quem o conhece acessa a conversa do contato. Use um valor aleatório e longo, nunca o telefone, o e-mail ou um número em sequência.
+</Warning>
+
 ## Webhook do canal
 
 Quando há uma **URL do Webhook**, o ChatClean envia um `POST` com JSON a cada evento das conversas do canal:

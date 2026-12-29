@@ -88,6 +88,10 @@ Na aba **Configuração**:
 - **Ativar widget em aplicativos móveis**: ligue se o chat roda dentro de um aplicativo iOS ou Android. Aplicativos não informam o domínio e seriam bloqueados pelos domínios permitidos.
 - **Validação de identidade**: para sites com login, o seu servidor assina o identificador do usuário com a **Chave secreta** (HMAC SHA256) e envia o `identifier_hash` ao chat. Isso impede que alguém se passe por outro usuário. Ligue **Exigir validação de identidade para todas as conversas** para recusar conversas sem token válido. O botão **Rotacionar chave** troca a chave na hora, sem período de transição.
 
+<Note>
+  Quando um contato passa por uma mesclagem ou recebe dados de uma importação, o chat do site só altera os dados dele se o visitante tiver a identidade validada. Sem a validação, o visitante continua a conversa normalmente, e a sua equipe edita os dados pelo painel.
+</Note>
+
 ## Campanhas no chat do site
 
 Para mostrar uma mensagem automática a quem visita uma página específica, crie uma [campanha de chat ao vivo](/campanhas/visao-geral).
